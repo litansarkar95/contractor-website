@@ -36,7 +36,90 @@ public function update_settings($data)
 
         return $this->db->get()->result();
     }
+      public function get_active_categories()
+    {
+        return $this->db
+            ->where('status', 1)
+            ->order_by('sort_order', 'ASC')
+            ->order_by('id', 'ASC')
+            ->get('cms_project_categories')
+            ->result();
+    }
+    public function get_project_by_slug($slug)
+{
+    return $this->db
+        ->select('p.*, c.name AS category_name, c.slug AS category_slug')
+        ->from('cms_projects p')
+        ->join('cms_project_categories c', 'c.id = p.category_id', 'left')
+        ->where('p.slug', $slug)
+        ->where('p.is_active', 1)
+        ->get()
+        ->row();
+}
+public function get_related_projects($category_id, $exclude_id, $limit = 3)
+{
+    $rows = $this->db
+        ->select('p.*, c.name AS category_name, c.slug AS category_slug')
+        ->from('cms_projects p')
+        ->join('cms_project_categories c', 'c.id = p.category_id', 'left')
+        ->where('p.category_id', (int) $category_id)
+        ->where('p.id !=', (int) $exclude_id)
+        ->where('p.is_active', 1)
+        ->order_by('p.sort_order', 'ASC')
+        ->order_by('p.id', 'DESC')
+        ->limit((int) $limit)
+        ->get()
+        ->result();
 
+    $needed = (int) $limit - count($rows);
+    if ($needed > 0) {
+        $exclude_ids = [(int) $exclude_id];
+        foreach ($rows as $r) {
+            $exclude_ids[] = (int) $r->id;
+        }
+
+        $extra = $this->db
+            ->select('p.*, c.name AS category_name, c.slug AS category_slug')
+            ->from('cms_projects p')
+            ->join('cms_project_categories c', 'c.id = p.category_id', 'left')
+            ->where_not_in('p.id', $exclude_ids)
+            ->where('p.is_active', 1)
+            ->order_by('p.sort_order', 'ASC')
+            ->order_by('p.id', 'DESC')
+            ->limit($needed)
+            ->get()
+            ->result();
+
+        $rows = array_merge($rows, $extra);
+    }
+
+    return $rows;
+}
+public function get_journey_items()
+{
+    return $this->db
+        ->where('count_to >=', 1900)
+        ->order_by('sort_order', 'ASC')
+        ->order_by('count_to', 'ASC')
+        ->get('cms_about_stats')
+        ->result();
+}
+public function get_active_projects($limit = null)
+{
+    $this->db
+        ->select('p.*, c.name AS category_name, c.slug AS category_slug')
+        ->from('cms_projects p')
+        ->join('cms_project_categories' . ' c', 'c.id = p.category_id', 'left')
+        ->where('p.is_active', 1)
+        ->order_by('p.sort_order', 'ASC')
+        ->order_by('p.id', 'DESC');
+
+    if ($limit !== null) {
+        $this->db->limit((int) $limit);
+    }
+
+    return $this->db->get()->result();
+}
     public function get_active_cards($limit = 4)
     {
         $this->db

@@ -1,6 +1,6 @@
  <nav class="navbar navbar-expand-xl" aria-label="প্রধান মেনু">
                 <div class="container">
-                    <a class="navbar-brand" href="index.html"
+                    <a class="navbar-brand" href="<?= base_url(); ?>"
                         ><span class="brand-mark"><i class="bi bi-bricks"></i></span
                         ><span class="brand-text"><?= $site['name'] ?><small><?= $site['short_description'] ?></small></span></a
                     >

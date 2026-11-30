@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 28, 2026 at 05:41 PM
--- Server version: 10.4.24-MariaDB
--- PHP Version: 7.4.29
+-- Generation Time: Nov 30, 2026 at 11:28 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -38,7 +38,7 @@ CREATE TABLE `audit_logs` (
   `ip_address` varchar(45) DEFAULT NULL,
   `user_agent` varchar(255) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `audit_logs`
@@ -157,7 +157,8 @@ INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `entity_type`, `entity_id`,
 (109, 7, 'logout', 'login_credential', 7, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:11:15'),
 (110, 13, 'login', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:11:21'),
 (111, 13, 'logout', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:12:59'),
-(112, 13, 'login', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:13:05');
+(112, 13, 'login', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:13:05'),
+(113, 7, 'login', 'login_credential', 7, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 12:18:08');
 
 -- --------------------------------------------------------
 
@@ -167,27 +168,27 @@ INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `entity_type`, `entity_id`,
 
 CREATE TABLE `cms_about` (
   `id` int(10) UNSIGNED NOT NULL,
-  `eyebrow` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'About Us',
-  `heading` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tick_points` text COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'প্রতি লাইনে ১টি পয়েন্ট',
-  `image_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `primary_btn_text` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'About Us',
-  `primary_btn_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'about',
-  `secondary_btn_text` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Contact Us',
-  `secondary_btn_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'contact',
+  `eyebrow` varchar(100) NOT NULL DEFAULT 'About Us',
+  `heading` varchar(200) NOT NULL,
+  `description` text NOT NULL,
+  `tick_points` text DEFAULT NULL COMMENT 'প্রতি লাইনে ১টি পয়েন্ট',
+  `image_path` varchar(255) DEFAULT NULL,
+  `primary_btn_text` varchar(80) NOT NULL DEFAULT 'About Us',
+  `primary_btn_url` varchar(255) NOT NULL DEFAULT 'about',
+  `secondary_btn_text` varchar(80) NOT NULL DEFAULT 'Contact Us',
+  `secondary_btn_url` varchar(255) NOT NULL DEFAULT 'contact',
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `foundation_eyebrow` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT 'Our Foundation',
-  `foundation_heading` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT 'Vision, Mission & Values',
-  `expertise_eyebrow` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT 'Technology',
-  `expertise_heading` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT 'Our Expertise',
-  `process_eyebrow` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT 'Process',
-  `process_heading` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT 'How We Work',
-  `journey_heading` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT 'Our Business Journey',
-  `journey_tagline` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'Together Turning Tech Aspirations into Achievements',
-  `why_eyebrow` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT 'Why choose Labiba IT?',
-  `why_heading` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT 'We Serve a Wide Variety of Industry Needs',
-  `why_subtitle` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT 'We are serving 20+ global customers'
+  `foundation_eyebrow` varchar(100) DEFAULT 'Our Foundation',
+  `foundation_heading` varchar(180) DEFAULT 'Vision, Mission & Values',
+  `expertise_eyebrow` varchar(100) DEFAULT 'Technology',
+  `expertise_heading` varchar(180) DEFAULT 'Our Expertise',
+  `process_eyebrow` varchar(100) DEFAULT 'Process',
+  `process_heading` varchar(180) DEFAULT 'How We Work',
+  `journey_heading` varchar(180) DEFAULT 'Our Business Journey',
+  `journey_tagline` varchar(255) DEFAULT 'Together Turning Tech Aspirations into Achievements',
+  `why_eyebrow` varchar(100) DEFAULT 'Why choose Labiba IT?',
+  `why_heading` varchar(200) DEFAULT 'We Serve a Wide Variety of Industry Needs',
+  `why_subtitle` varchar(200) DEFAULT 'We are serving 20+ global customers'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='হোম পেজ About Us সেকশন (একটি মাত্র রেকর্ড)';
 
 --
@@ -205,10 +206,10 @@ INSERT INTO `cms_about` (`id`, `eyebrow`, `heading`, `description`, `tick_points
 
 CREATE TABLE `cms_about_cards` (
   `id` int(10) UNSIGNED NOT NULL,
-  `section_type` enum('foundation','process') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'foundation',
-  `icon` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'bi-eye',
-  `title` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `section_type` enum('foundation','process') NOT NULL DEFAULT 'foundation',
+  `icon` varchar(80) NOT NULL DEFAULT 'bi-eye',
+  `title` varchar(150) NOT NULL,
+  `description` varchar(500) NOT NULL,
   `sort_order` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -217,13 +218,13 @@ CREATE TABLE `cms_about_cards` (
 --
 
 INSERT INTO `cms_about_cards` (`id`, `section_type`, `icon`, `title`, `description`, `sort_order`) VALUES
-(57, 'foundation', 'bi-eye', 'Our Vision', 'INNOVATION WITH TECHNOLOGY -Build solution on Agility Scalable. Empower people, organizations society, by innovating and delivering leading-edge cost-effective solutions and products to streamline and thus optimize their business operations and processes.', 1),
-(58, 'foundation', 'bi-bullseye', 'Our Mission', 'MADD Technology is committed to provide highest standards of development and integration of system , Process  and digitally enabled solution and service through  Understanding both the customer’s requirements and the business process involved Materialize Business requirement into Solution and development Multi-level testing the solution prior, during and post deployment Continuous training programmers on the latest technologies Managing projects according to international project management meth', 2),
-(59, 'foundation', 'bi-gem', 'Our Values', 'Integrity, ownership, continuous learning and respect for people.', 3),
-(60, 'process', 'bi-search', '1. Discover', 'We learn your goals, users and technical needs.', 1),
-(61, 'process', 'bi-pencil-square', '2. Design', 'We plan the architecture and craft the experience.', 2),
-(62, 'process', 'bi-code-slash', '3. Develop', 'Agile sprints with regular demos and testing.', 3),
-(63, 'process', 'bi-rocket-takeoff', '4. Deliver', 'Launch, monitor and support for the long term.', 4);
+(64, 'foundation', 'bi-eye', 'Our Vision', 'INNOVATION WITH TECHNOLOGY -Build solution on Agility Scalable. Empower people, organizations society, by innovating and delivering leading-edge cost-effective solutions and products to streamline and thus optimize their business operations and processes.', 1),
+(65, 'foundation', 'bi-bullseye', 'Our Mission', 'MADD Technology is committed to provide highest standards of development and integration of system , Process  and digitally enabled solution and service through  Understanding both the customer’s requirements and the business process involved Materialize Business requirement into Solution and development Multi-level testing the solution prior, during and post deployment Continuous training programmers on the latest technologies Managing projects according to international project management meth', 2),
+(66, 'foundation', 'bi-gem', 'Our Values', 'Integrity, ownership, continuous learning and respect for people.', 3),
+(67, 'process', 'bi-search', '1. Discover', 'We learn your goals, users and technical needs.', 1),
+(68, 'process', 'bi-pencil-square', '2. Design', 'We plan the architecture and craft the experience.', 2),
+(69, 'process', 'bi-code-slash', '3. Develop', 'Agile sprints with regular demos and testing.', 3),
+(70, 'process', 'bi-rocket-takeoff', '4. Deliver', 'Launch, monitor and support for the long term.', 4);
 
 -- --------------------------------------------------------
 
@@ -233,9 +234,9 @@ INSERT INTO `cms_about_cards` (`id`, `section_type`, `icon`, `title`, `descripti
 
 CREATE TABLE `cms_about_expertise` (
   `id` int(10) UNSIGNED NOT NULL,
-  `icon` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'bi-code-slash',
-  `category_title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tech_chips` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'কমা দিয়ে আলাদা করা: React, Node.js, Laravel',
+  `icon` varchar(80) NOT NULL DEFAULT 'bi-code-slash',
+  `category_title` varchar(120) NOT NULL,
+  `tech_chips` varchar(500) NOT NULL COMMENT 'কমা দিয়ে আলাদা করা: React, Node.js, Laravel',
   `sort_order` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -244,12 +245,12 @@ CREATE TABLE `cms_about_expertise` (
 --
 
 INSERT INTO `cms_about_expertise` (`id`, `icon`, `category_title`, `tech_chips`, `sort_order`) VALUES
-(49, 'bi-code-slash', 'Web', 'React, Node.js, Laravel, WordPress', 1),
-(50, 'bi-phone', 'Mobile', 'Flutter, Android, iOS, React Native', 2),
-(51, 'bi-cloud', 'Cloud & DevOps', 'AWS, Docker, Kubernetes, CI/CD', 3),
-(52, 'bi-robot', 'AI & Data', 'Machine Learning, Computer Vision, Chatbots, Analytics', 4),
-(53, 'bi-cpu', 'Semicon', 'Verilog, SystemVerilog, UVM, FPGA', 5),
-(54, 'bi-motherboard', 'Embedded', 'C / C++, RTOS, Linux Drivers, IoT', 6);
+(55, 'bi-code-slash', 'Web', 'React, Node.js, Laravel, WordPress', 1),
+(56, 'bi-phone', 'Mobile', 'Flutter, Android, iOS, React Native', 2),
+(57, 'bi-cloud', 'Cloud & DevOps', 'AWS, Docker, Kubernetes, CI/CD', 3),
+(58, 'bi-robot', 'AI & Data', 'Machine Learning, Computer Vision, Chatbots, Analytics', 4),
+(59, 'bi-cpu', 'Semicon', 'Verilog, SystemVerilog, UVM, FPGA', 5),
+(60, 'bi-motherboard', 'Embedded', 'C / C++, RTOS, Linux Drivers, IoT', 6);
 
 -- --------------------------------------------------------
 
@@ -261,8 +262,8 @@ CREATE TABLE `cms_about_stats` (
   `id` int(10) UNSIGNED NOT NULL,
   `count_from` int(11) NOT NULL DEFAULT 0,
   `count_to` int(11) NOT NULL,
-  `suffix` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT '',
-  `label` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `suffix` varchar(20) DEFAULT '',
+  `label` varchar(120) NOT NULL,
   `sort_order` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -271,10 +272,10 @@ CREATE TABLE `cms_about_stats` (
 --
 
 INSERT INTO `cms_about_stats` (`id`, `count_from`, `count_to`, `suffix`, `label`, `sort_order`) VALUES
-(26, 0, 12, '+', 'বছরের অভিজ্ঞতা', 1),
-(27, 0, 85, '+', 'সম্পন্ন প্রজেক্ট', 2),
-(28, 0, 45, 'কি.মি.', 'রাস্তা নির্মাণ', 3),
-(29, 0, 18, '+', 'ব্রিজ ও কালভার্ট', 4);
+(30, 0, 12, '+', 'বছরের অভিজ্ঞতা', 1),
+(31, 0, 85, '+', 'সম্পন্ন প্রজেক্ট', 2),
+(32, 0, 45, 'কি.মি.', 'রাস্তা নির্মাণ', 3),
+(33, 0, 18, '+', 'ব্রিজ ও কালভার্ট', 4);
 
 -- --------------------------------------------------------
 
@@ -284,13 +285,13 @@ INSERT INTO `cms_about_stats` (`id`, `count_from`, `count_to`, `suffix`, `label`
 
 CREATE TABLE `cms_about_tabs` (
   `id` int(10) UNSIGNED NOT NULL,
-  `tab_title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `eyebrow` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `heading` varchar(180) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `btn_text` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT 'About Us',
-  `btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'about',
+  `tab_title` varchar(120) NOT NULL,
+  `eyebrow` varchar(150) DEFAULT NULL,
+  `heading` varchar(180) NOT NULL,
+  `description` text NOT NULL,
+  `image_path` varchar(255) DEFAULT NULL,
+  `btn_text` varchar(80) DEFAULT 'About Us',
+  `btn_url` varchar(255) DEFAULT 'about',
   `sort_order` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -299,9 +300,9 @@ CREATE TABLE `cms_about_tabs` (
 --
 
 INSERT INTO `cms_about_tabs` (`id`, `tab_title`, `eyebrow`, `heading`, `description`, `image_path`, `btn_text`, `btn_url`, `sort_order`) VALUES
-(25, 'Company Mission', 'Touching Lives Through Technology', 'Our Mission', 'To help clients move to the front of innovation with superior technology, rapid delivery and uncompromised quality, while building a company that nurtures the best talent.', 'uploads/about/b14d6f3c5f7c7a3e2b4c4daa45c275e3.jpg', 'About Us', 'about', 1),
-(26, 'University Collaborations', '', 'Academic Collaboration', 'We partner with universities and institutes through formal agreements, training programs and joint research.', 'uploads/about/c88a87f1704cdcdcd20a0a021a4eedcf.jpg', 'About Us', 'about', 2),
-(27, 'Industry Excellence', '', 'Engaged & Certified', 'We follow international quality standards and stay active in industry bodies. Add your certifications here (for example ISO 9001).', 'uploads/about/463c12a52701aaa746323343ed7286dd.jpg', 'About Us', 'about', 3);
+(28, 'Company Mission', 'Touching Lives Through Technology', 'Our Mission', 'To help clients move to the front of innovation with superior technology, rapid delivery and uncompromised quality, while building a company that nurtures the best talent.', 'uploads/about/b14d6f3c5f7c7a3e2b4c4daa45c275e3.jpg', 'About Us', 'about', 1),
+(29, 'University Collaborations', '', 'Academic Collaboration', 'We partner with universities and institutes through formal agreements, training programs and joint research.', 'uploads/about/18a43290a5f17efb88e2d499acbd6a6f.jpg', 'About Us', 'about', 2),
+(30, 'Industry Excellence', '', 'Engaged & Certified', 'We follow international quality standards and stay active in industry bodies. Add your certifications here (for example ISO 9001).', 'uploads/about/df72aa98d86444f093b55dd953bd7168.jpg', 'About Us', 'about', 3);
 
 -- --------------------------------------------------------
 
@@ -311,9 +312,9 @@ INSERT INTO `cms_about_tabs` (`id`, `tab_title`, `eyebrow`, `heading`, `descript
 
 CREATE TABLE `cms_clients` (
   `id` int(10) UNSIGNED NOT NULL,
-  `name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'ক্লায়েন্টের নাম (image alt হিসেবেও ব্যবহৃত হবে)',
-  `logo_image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'ক্লায়েন্ট লোগোর পাথ',
-  `website_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'অপশনাল ওয়েবসাইট লিংক',
+  `name` varchar(150) NOT NULL COMMENT 'ক্লায়েন্টের নাম (image alt হিসেবেও ব্যবহৃত হবে)',
+  `logo_image` varchar(255) NOT NULL COMMENT 'ক্লায়েন্ট লোগোর পাথ',
+  `website_url` varchar(255) DEFAULT NULL COMMENT 'অপশনাল ওয়েবসাইট লিংক',
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1 = Active, 0 = Inactive',
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -339,10 +340,10 @@ INSERT INTO `cms_clients` (`id`, `name`, `logo_image`, `website_url`, `sort_orde
 
 CREATE TABLE `cms_hero_cards` (
   `id` int(10) UNSIGNED NOT NULL,
-  `title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'কার্ডের নাম (লাইন ব্রেক দিতে <br> বা newline ব্যবহার করা যাবে)',
-  `badge_text` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'যেমন (Coming Soon)',
-  `icon` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT 'bi-cpu' COMMENT 'Bootstrap Icon ক্লাস',
-  `url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '#',
+  `title` varchar(120) NOT NULL COMMENT 'কার্ডের নাম (লাইন ব্রেক দিতে <br> বা newline ব্যবহার করা যাবে)',
+  `badge_text` varchar(80) DEFAULT NULL COMMENT 'যেমন (Coming Soon)',
+  `icon` varchar(80) DEFAULT 'bi-cpu' COMMENT 'Bootstrap Icon ক্লাস',
+  `url` varchar(255) DEFAULT '#',
   `is_active_card` tinyint(1) NOT NULL DEFAULT 0 COMMENT '1 দিলে .on ক্লাস পাবে',
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1 = Active, 0 = Inactive',
@@ -368,14 +369,14 @@ INSERT INTO `cms_hero_cards` (`id`, `title`, `badge_text`, `icon`, `url`, `is_ac
 
 CREATE TABLE `cms_hero_slides` (
   `id` int(10) UNSIGNED NOT NULL,
-  `tag` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'ছোট ট্যাগ লাইন',
-  `heading_before` varchar(160) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'হাইলাইট অংশের আগের লেখা',
-  `heading_hl` varchar(160) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'হাইলাইট (.hl) অংশের লেখা এবং image alt হিসেবেও ব্যবহৃত হবে',
-  `heading_after` varchar(160) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'হাইলাইট অংশের পরের লেখা',
-  `description` varchar(320) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'ক্যাপশনের সংক্ষিপ্ত বিবরণ',
-  `image_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'ব্যানার ছবির পাথ',
-  `button_text` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT 'Get in touch',
-  `button_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '#',
+  `tag` varchar(120) DEFAULT NULL COMMENT 'ছোট ট্যাগ লাইন',
+  `heading_before` varchar(160) DEFAULT NULL COMMENT 'হাইলাইট অংশের আগের লেখা',
+  `heading_hl` varchar(160) DEFAULT NULL COMMENT 'হাইলাইট (.hl) অংশের লেখা এবং image alt হিসেবেও ব্যবহৃত হবে',
+  `heading_after` varchar(160) DEFAULT NULL COMMENT 'হাইলাইট অংশের পরের লেখা',
+  `description` varchar(320) DEFAULT NULL COMMENT 'ক্যাপশনের সংক্ষিপ্ত বিবরণ',
+  `image_url` varchar(255) NOT NULL COMMENT 'ব্যানার ছবির পাথ',
+  `button_text` varchar(80) DEFAULT 'Get in touch',
+  `button_url` varchar(255) DEFAULT '#',
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1 = Active, 0 = Inactive',
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -401,13 +402,13 @@ CREATE TABLE `cms_menu` (
   `id` int(10) UNSIGNED NOT NULL,
   `is_admin` int(11) DEFAULT 0,
   `parent_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'NULL = মূল মেনু, ID = সাবমেনু',
-  `location` enum('header','footer','sidebar','mobile') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'header' COMMENT 'কোন মেনুর আইটেম',
-  `title` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'মেনুর নাম',
-  `url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '#' COMMENT 'লিংক (পেজ সিলেক্ট না করলে বা কাস্টম লিংক হলে)',
+  `location` enum('header','footer','sidebar','mobile') NOT NULL DEFAULT 'header' COMMENT 'কোন মেনুর আইটেম',
+  `title` varchar(150) NOT NULL COMMENT 'মেনুর নাম',
+  `url` varchar(255) DEFAULT '#' COMMENT 'লিংক (পেজ সিলেক্ট না করলে বা কাস্টম লিংক হলে)',
   `page_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'ডাইনামিক পেজে লিংক করলে',
-  `icon` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'আইকন ক্লাস (ঐচ্ছিক)',
-  `image_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'ছবি (ঐচ্ছিক)',
-  `target` enum('_self','_blank') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '_self',
+  `icon` varchar(80) DEFAULT NULL COMMENT 'আইকন ক্লাস (ঐচ্ছিক)',
+  `image_url` varchar(255) DEFAULT NULL COMMENT 'ছবি (ঐচ্ছিক)',
+  `target` enum('_self','_blank') NOT NULL DEFAULT '_self',
   `is_fixed_url` tinyint(1) NOT NULL DEFAULT 0 COMMENT '0 = Editable URL, 1 = Fixed URL',
   `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1 = Active, 0 = Inactive',
   `sort_order` int(11) NOT NULL DEFAULT 0,
@@ -420,8 +421,8 @@ CREATE TABLE `cms_menu` (
 --
 
 INSERT INTO `cms_menu` (`id`, `is_admin`, `parent_id`, `location`, `title`, `url`, `page_id`, `icon`, `image_url`, `target`, `is_fixed_url`, `status`, `sort_order`, `created_at`, `updated_at`) VALUES
-(1, 1, NULL, 'header', 'হোম', '#', NULL, NULL, NULL, '_self', 0, 1, 1, '2026-11-20 11:40:15', '2026-11-27 15:25:33'),
-(16, 1, NULL, 'header', 'পরিচিতি', '#', NULL, NULL, NULL, '_self', 1, 1, 2, '2026-11-20 11:40:15', '2026-11-27 15:25:46'),
+(1, 1, NULL, 'header', 'হোম', 'home', NULL, NULL, NULL, '_self', 0, 1, 1, '2026-11-20 11:40:15', '2026-11-30 14:37:00'),
+(16, 1, NULL, 'header', 'পরিচিতি', 'about', NULL, NULL, NULL, '_self', 1, 1, 2, '2026-11-20 11:40:15', '2026-11-30 14:37:08'),
 (18, 1, 36, 'header', 'Our Team', '#', NULL, NULL, NULL, '_self', 0, 1, 2, '2026-11-20 11:40:15', '2026-11-23 10:35:17'),
 (20, 0, 16, 'header', 'আমাদের সম্পর্কে', 'about', NULL, NULL, NULL, '_self', 0, 1, 1, '2026-11-20 11:40:15', '2026-11-27 23:14:29'),
 (21, 1, 36, 'header', 'গ্যালারি', '#', NULL, NULL, NULL, '_self', 0, 1, 6, '2026-11-20 11:40:15', '2026-11-27 15:26:41'),
@@ -450,20 +451,20 @@ INSERT INTO `cms_menu` (`id`, `is_admin`, `parent_id`, `location`, `title`, `url
 CREATE TABLE `cms_pages` (
   `id` int(10) UNSIGNED NOT NULL,
   `is_admin` int(11) NOT NULL DEFAULT 0,
-  `slug` varchar(160) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `title` varchar(220) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'পেজের মূল টাইটেল',
-  `subtitle` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'সাব-টাইটেল',
-  `banner_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'উপরের ব্যানার/হিরো ছবি',
-  `content_title` varchar(220) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'ছবির নিচে / মূল কনটেন্টের ঠিক উপরের টাইটেল',
-  `category_name` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'যেমন: Semicon, Insights',
-  `author_name` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'যেমন: Editorial Team',
-  `content` longtext COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'বিস্তারিত কনটেন্ট (২০০ - ৪০০০+ লাইনের বড় লেখাও রাখা যাবে)',
+  `slug` varchar(160) NOT NULL,
+  `title` varchar(220) NOT NULL COMMENT 'পেজের মূল টাইটেল',
+  `subtitle` varchar(255) DEFAULT NULL COMMENT 'সাব-টাইটেল',
+  `banner_image` varchar(255) DEFAULT NULL COMMENT 'উপরের ব্যানার/হিরো ছবি',
+  `content_title` varchar(220) DEFAULT NULL COMMENT 'ছবির নিচে / মূল কনটেন্টের ঠিক উপরের টাইটেল',
+  `category_name` varchar(120) DEFAULT NULL COMMENT 'যেমন: Semicon, Insights',
+  `author_name` varchar(120) DEFAULT NULL COMMENT 'যেমন: Editorial Team',
+  `content` longtext DEFAULT NULL COMMENT 'বিস্তারিত কনটেন্ট (২০০ - ৪০০০+ লাইনের বড় লেখাও রাখা যাবে)',
   `gallery_images` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT 'একাধিক ছবি: ["uploads/1.jpg","uploads/2.jpg"]' CHECK (json_valid(`gallery_images`)),
-  `file` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'সংযুক্ত ফাইল (PDF, DOC ইত্যাদি)',
-  `related_position` enum('none','right','bottom') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'bottom' COMMENT 'রিলেটেড পেজ ডানে না নিচে থাকবে',
+  `file` varchar(255) DEFAULT NULL COMMENT 'সংযুক্ত ফাইল (PDF, DOC ইত্যাদি)',
+  `related_position` enum('none','right','bottom') NOT NULL DEFAULT 'bottom' COMMENT 'রিলেটেড পেজ ডানে না নিচে থাকবে',
   `related_page_ids` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT 'রিলেটেড পেজের ID লিস্ট, যেমন [1, 2, 3]' CHECK (json_valid(`related_page_ids`)),
-  `meta_title` varchar(220) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `meta_description` varchar(320) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `meta_title` varchar(220) DEFAULT NULL,
+  `meta_description` varchar(320) DEFAULT NULL,
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1 = Active, 0 = Inactive',
   `created_by` int(10) UNSIGNED DEFAULT NULL,
@@ -492,10 +493,10 @@ INSERT INTO `cms_pages` (`id`, `is_admin`, `slug`, `title`, `subtitle`, `banner_
 CREATE TABLE `cms_page_cards` (
   `id` int(10) UNSIGNED NOT NULL,
   `page_id` int(10) UNSIGNED NOT NULL,
-  `icon` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'bi-cpu',
-  `title` varchar(180) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `link_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'quotation.html',
+  `icon` varchar(100) NOT NULL DEFAULT 'bi-cpu',
+  `title` varchar(180) NOT NULL,
+  `description` varchar(500) NOT NULL,
+  `link_url` varchar(255) NOT NULL DEFAULT 'quotation.html',
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `status` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -532,8 +533,8 @@ INSERT INTO `cms_page_cards` (`id`, `page_id`, `icon`, `title`, `description`, `
 CREATE TABLE `cms_page_highlights` (
   `id` int(10) UNSIGNED NOT NULL,
   `page_id` int(10) UNSIGNED NOT NULL,
-  `icon` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'bi-check-circle-fill',
-  `point_text` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `icon` varchar(100) NOT NULL DEFAULT 'bi-check-circle-fill',
+  `point_text` varchar(255) NOT NULL,
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `status` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CMS পেইজের হাইলাইট পয়েন্ট';
@@ -555,18 +556,81 @@ INSERT INTO `cms_page_highlights` (`id`, `page_id`, `icon`, `point_text`, `sort_
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `cms_projects`
+--
+
+CREATE TABLE `cms_projects` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `category_id` int(10) UNSIGNED NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `short_description` text DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `highlights` text DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `gallery_images` text DEFAULT NULL,
+  `status` enum('done','running') NOT NULL DEFAULT 'running',
+  `client` varchar(150) NOT NULL,
+  `location` varchar(150) NOT NULL,
+  `quantity` varchar(100) NOT NULL,
+  `contract_value` varchar(100) NOT NULL,
+  `duration` varchar(100) NOT NULL,
+  `progress` tinyint(3) UNSIGNED DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cms_projects`
+--
+
+INSERT INTO `cms_projects` (`id`, `category_id`, `slug`, `title`, `short_description`, `description`, `highlights`, `image`, `gallery_images`, `status`, `client`, `location`, `quantity`, `contract_value`, `duration`, `progress`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 1, '9002', 'বাঘা–চারঘাট সংযোগ সড়ক উন্নয়ন', 'cc', 'c', NULL, 'uploads/projects/8a2def2df6aa2130c996e7d7d2704cfc.jpg', NULL, 'done', 'এলজিইডি', 'রাজশাহী', '৪.৫ কি.মি.', '৩.২ কোটি', '২০২৩ – ২০২৪', NULL, 1, 1, '2026-11-30 12:39:02', '2026-11-30 14:37:57'),
+(2, 1, '171726', '৬০ মিটার আরসিসি গার্ডার ব্রিজ নির্মাণ', NULL, NULL, NULL, 'uploads/projects/c9033b239c4e1318af187c2fad8f554f.jpg', NULL, 'running', 'সওজ', 'নাটোর', '৬০ মিটার', '৫.৮ কোটি', '২০২২ – ২০২৪', 50, 2, 1, '2026-11-30 14:13:30', NULL),
+(3, 2, '900200', 'পিসি গার্ডার সেতু নির্মাণ প্রকল্প', NULL, NULL, NULL, 'uploads/projects/fc56f3769ce775eb0f3760a219c8e585.jpg', NULL, 'running', 'এলজিইডি', 'সিরাজগঞ্জ', '৯০ মিটার', '৮.৪ কোটি', '২০২৬ – চলমান', 56, 3, 1, '2026-11-30 14:15:08', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cms_project_categories`
+--
+
+CREATE TABLE `cms_project_categories` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `slug` varchar(100) NOT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cms_project_categories`
+--
+
+INSERT INTO `cms_project_categories` (`id`, `name`, `slug`, `sort_order`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'রাস্তা', 'road', 1, 1, '2026-11-30 12:26:53', NULL),
+(2, 'ব্রিজ/সেতু', 'bridge', 2, 1, '2026-11-30 12:26:53', NULL),
+(3, 'অন্যান্য', 'other', 3, 1, '2026-11-30 12:26:53', NULL);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `contact_messages`
 --
 
 CREATE TABLE `contact_messages` (
   `id` int(11) UNSIGNED NOT NULL,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `subject` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `send_channel` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'email',
-  `status` enum('unread','read','replied') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'unread',
+  `name` varchar(120) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `phone` varchar(40) DEFAULT NULL,
+  `subject` varchar(200) DEFAULT NULL,
+  `message` text NOT NULL,
+  `send_channel` varchar(20) NOT NULL DEFAULT 'email',
+  `status` enum('unread','read','replied') NOT NULL DEFAULT 'unread',
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='কন্টাক্ট ফর্ম মেসেজসমূহ';
@@ -579,10 +643,10 @@ CREATE TABLE `contact_messages` (
 
 CREATE TABLE `customers` (
   `id` int(10) UNSIGNED NOT NULL,
-  `full_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `organization` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'প্রতিষ্ঠানের নাম (থাকলে)',
-  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `avatar_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `full_name` varchar(120) NOT NULL,
+  `organization` varchar(150) DEFAULT NULL COMMENT 'প্রতিষ্ঠানের নাম (থাকলে)',
+  `address` varchar(255) DEFAULT NULL,
+  `avatar_path` varchar(255) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted_at` datetime DEFAULT NULL
@@ -604,7 +668,7 @@ CREATE TABLE `employee_testimonials` (
   `is_active` tinyint(1) DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `employee_testimonials`
@@ -629,7 +693,7 @@ CREATE TABLE `faqs` (
   `is_active` tinyint(1) DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `faqs`
@@ -655,7 +719,7 @@ CREATE TABLE `gallery_items` (
   `status` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `gallery_items`
@@ -663,7 +727,7 @@ CREATE TABLE `gallery_items` (
 
 INSERT INTO `gallery_items` (`id`, `title`, `image_path`, `sort_order`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'Office View', 'uploads/gallery/847c0854014a35428c0fd2448139cf4f.jpg', 1, 1, '2026-11-21 15:07:24', '2026-11-21 15:32:10'),
-(2, 'Meeting Room', 'uploads/gallery/f4114961590b6cd2497cefb82f113146.jpg', 2, 1, '2026-11-21 15:07:24', '2026-11-21 15:43:46'),
+(2, 'বাঘা–চারঘাট সংযোগ সড়ক উন্নয়ন', 'uploads/gallery/df9cb3b7e6f31a5497d0ed5bff3a108c.jpg', 2, 1, '2026-11-21 15:07:24', '2026-11-30 14:18:55'),
 (3, 'Hardware Lab', 'uploads/gallery/3f00764b72dc8f279ad24637d33cf662.jpg', 3, 1, '2026-11-21 15:07:24', '2026-11-21 15:43:54'),
 (4, 'Server Rack', 'uploads/gallery/7f9cc67dc0331b677b69065ecb022f45.jpg', 4, 1, '2026-11-21 15:07:24', '2026-11-21 15:44:43'),
 (5, 'Team Collaboration', 'uploads/gallery/d3f866e9b62646b5b5478c6cbcf890ab.jpg', 5, 1, '2026-11-21 15:07:24', '2026-11-21 15:45:35'),
@@ -687,7 +751,7 @@ CREATE TABLE `legal_documents` (
   `is_active` tinyint(1) DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `legal_documents`
@@ -712,7 +776,7 @@ CREATE TABLE `legal_sections` (
   `bullet_points` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`bullet_points`)),
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `legal_sections`
@@ -770,14 +834,14 @@ CREATE TABLE `login_credential` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted_at` datetime DEFAULT NULL COMMENT 'সফট ডিলিট'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `login_credential`
 --
 
 INSERT INTO `login_credential` (`id`, `user_type`, `user_id`, `role_id`, `username`, `email`, `phone_no`, `password_hash`, `must_change_password`, `failed_login_count`, `locked_until`, `otp_hash`, `otp_expiry`, `remember_token_hash`, `is_active`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(7, 'staff', 1, 2, 'admin', NULL, NULL, '$2y$12$2TRyrGLfFPgVhwTCFoBXV.jTJcZiixqePkp2kv3tz2X4mwbOBpHne', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-11-27 22:10:12', '::1', '2026-11-18 21:03:25', '2026-11-27 22:10:12', NULL),
+(7, 'staff', 1, 2, 'admin', NULL, NULL, '$2y$12$VJdNm.SwEwi16BKZsNpOUuXvdmNcElcfkbB7qYpuFiJdicjJVpLJa', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-11-30 12:18:07', '::1', '2026-11-18 21:03:25', '2026-11-30 12:18:07', NULL),
 (8, 'staff', 4, 2, 'staff_user', NULL, NULL, '$2y$10$87RhDOarX0Hl3qXhHiDJDOSyuw0IPjLq4y4zgsF4UnpP6e7pZDK2S', 1, 0, NULL, NULL, NULL, NULL, 0, NULL, NULL, '2026-11-20 22:01:57', '2026-11-20 22:03:08', '2026-11-20 22:03:08'),
 (9, 'staff', 5, 2, 'shyam', 'ma@gmail.com', '01829107468', '$2y$12$ri/iGkAuzZ2yAAyhyC8sk.xtPtcaxCzLuMWQsnTwBoKXWRaBIT3xu', 1, 0, NULL, NULL, NULL, NULL, 1, '2026-11-21 00:03:36', '::1', '2026-11-20 22:11:51', '2026-11-21 00:06:29', NULL),
 (12, 'staff', 14, 2, 'ridhima_deopa', NULL, NULL, '$2y$10$stQumOQPNNsyPVFl73e40eSUW7xlAeHU5QFso9Pxp0sn7DR9YpLkO', 1, 0, '2026-11-21 09:41:22', NULL, NULL, NULL, 1, NULL, NULL, '2026-11-20 22:48:25', '2026-11-21 09:26:22', NULL),
@@ -791,15 +855,15 @@ INSERT INTO `login_credential` (`id`, `user_type`, `user_id`, `role_id`, `userna
 
 CREATE TABLE `media` (
   `id` int(10) UNSIGNED NOT NULL,
-  `media_type` enum('image','document','video','other') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'image',
-  `file_name` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `original_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'যেমন uploads/2026/11/road-1.jpg বা images/g1.svg',
-  `mime_type` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `media_type` enum('image','document','video','other') NOT NULL DEFAULT 'image',
+  `file_name` varchar(190) NOT NULL,
+  `original_name` varchar(255) DEFAULT NULL,
+  `file_path` varchar(255) NOT NULL COMMENT 'যেমন uploads/2026/11/road-1.jpg বা images/g1.svg',
+  `mime_type` varchar(100) DEFAULT NULL,
   `file_size` int(10) UNSIGNED DEFAULT NULL COMMENT 'বাইট',
   `width` smallint(5) UNSIGNED DEFAULT NULL,
   `height` smallint(5) UNSIGNED DEFAULT NULL,
-  `alt_text` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'অ্যাক্সেসিবিলিটি ও SEO',
+  `alt_text` varchar(255) DEFAULT NULL COMMENT 'অ্যাক্সেসিবিলিটি ও SEO',
   `uploaded_by` int(10) UNSIGNED DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='আপলোড করা সব ফাইল';
@@ -812,10 +876,10 @@ CREATE TABLE `media` (
 
 CREATE TABLE `menus` (
   `id` int(10) UNSIGNED NOT NULL,
-  `name` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'header, footer_links, footer_works',
-  `location` enum('header','footer','sidebar','mobile','other') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'header',
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(80) NOT NULL,
+  `slug` varchar(60) NOT NULL COMMENT 'header, footer_links, footer_works',
+  `location` enum('header','footer','sidebar','mobile','other') NOT NULL DEFAULT 'header',
+  `description` varchar(255) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
@@ -831,14 +895,14 @@ CREATE TABLE `menu_items` (
   `id` int(10) UNSIGNED NOT NULL,
   `menu_id` int(10) UNSIGNED NOT NULL,
   `parent_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'NULL = মূল মেনু; মান থাকলে সাবমেনু',
-  `title` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'বাংলা নাম',
-  `title_en` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'ইংরেজি নাম (ভবিষ্যতে দ্বিভাষিক সাইটের জন্য)',
-  `url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'লিংক; শুধু ড্রপডাউনের প্যারেন্ট হলে NULL রাখুন',
+  `title` varchar(100) NOT NULL COMMENT 'বাংলা নাম',
+  `title_en` varchar(100) DEFAULT NULL COMMENT 'ইংরেজি নাম (ভবিষ্যতে দ্বিভাষিক সাইটের জন্য)',
+  `url` varchar(255) DEFAULT NULL COMMENT 'লিংক; শুধু ড্রপডাউনের প্যারেন্ট হলে NULL রাখুন',
   `page_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'ডাইনামিক পেজে লিংক করলে',
-  `icon` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Bootstrap Icons, যেমন bi-signpost-split',
-  `item_type` enum('link','button') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'link' COMMENT 'button = সোনালি CTA বাটন',
-  `target` enum('_self','_blank') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '_self',
-  `css_class` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `icon` varchar(60) DEFAULT NULL COMMENT 'Bootstrap Icons, যেমন bi-signpost-split',
+  `item_type` enum('link','button') NOT NULL DEFAULT 'link' COMMENT 'button = সোনালি CTA বাটন',
+  `target` enum('_self','_blank') NOT NULL DEFAULT '_self',
+  `css_class` varchar(100) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `sort_order` smallint(5) UNSIGNED NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -853,14 +917,14 @@ CREATE TABLE `menu_items` (
 
 CREATE TABLE `pages` (
   `id` int(10) UNSIGNED NOT NULL,
-  `slug` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `subtitle` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'পেজ হিরোর নিচের লাইন',
+  `slug` varchar(150) NOT NULL,
+  `title` varchar(200) NOT NULL,
+  `subtitle` varchar(255) DEFAULT NULL COMMENT 'পেজ হিরোর নিচের লাইন',
   `hero_media_id` int(10) UNSIGNED DEFAULT NULL,
-  `content` mediumtext COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'HTML কনটেন্ট',
-  `template` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'default',
-  `meta_title` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `meta_description` varchar(320) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` mediumtext DEFAULT NULL COMMENT 'HTML কনটেন্ট',
+  `template` varchar(60) NOT NULL DEFAULT 'default',
+  `meta_title` varchar(200) DEFAULT NULL,
+  `meta_description` varchar(320) DEFAULT NULL,
   `is_published` tinyint(1) NOT NULL DEFAULT 1,
   `published_at` datetime DEFAULT NULL,
   `created_by` int(10) UNSIGNED DEFAULT NULL,
@@ -879,10 +943,10 @@ CREATE TABLE `pages` (
 CREATE TABLE `password_resets` (
   `id` int(10) UNSIGNED NOT NULL,
   `user_id` int(10) UNSIGNED NOT NULL,
-  `token_hash` char(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'টোকেনের SHA-256 — আসল টোকেন ইমেইলে যায়, এখানে নয়',
+  `token_hash` char(64) NOT NULL COMMENT 'টোকেনের SHA-256 — আসল টোকেন ইমেইলে যায়, এখানে নয়',
   `expires_at` datetime NOT NULL,
   `used_at` datetime DEFAULT NULL,
-  `requested_ip` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `requested_ip` varchar(45) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='পাসওয়ার্ড রিসেট টোকেন';
 
@@ -894,9 +958,9 @@ CREATE TABLE `password_resets` (
 
 CREATE TABLE `permissions` (
   `id` int(10) UNSIGNED NOT NULL,
-  `code` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'যেমন menus.edit  ( * = সব কিছু )',
-  `module` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'অ্যাডমিনে গ্রুপ করে দেখানোর জন্য',
-  `description` varchar(160) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `code` varchar(60) NOT NULL COMMENT 'যেমন menus.edit  ( * = সব কিছু )',
+  `module` varchar(40) NOT NULL COMMENT 'অ্যাডমিনে গ্রুপ করে দেখানোর জন্য',
+  `description` varchar(160) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='সিস্টেমের সব পারমিশন';
 
 --
@@ -915,20 +979,20 @@ INSERT INTO `permissions` (`id`, `code`, `module`, `description`) VALUES
 
 CREATE TABLE `quotations` (
   `id` int(10) UNSIGNED NOT NULL,
-  `quotation_no` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'যেমন: QT-2026-0001',
-  `full_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `company_name` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `service_type` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'যেমন: Web, Mobile, Semicon, Embedded, Cloud, AI',
-  `project_title` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `estimated_budget` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'যেমন: $5k - $10k বা ৳1,00,000',
-  `timeline` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'যেমন: 1-3 Months',
-  `requirements` text COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'প্রজেক্ট বা সার্ভিসের বিস্তারিত চাহিদা',
-  `attachment_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'RFP / Brief / Spec ফাইল পাথ',
-  `status` enum('pending','reviewing','quoted','approved','rejected') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `quotation_no` varchar(50) NOT NULL COMMENT 'যেমন: QT-2026-0001',
+  `full_name` varchar(120) NOT NULL,
+  `company_name` varchar(180) DEFAULT NULL,
+  `email` varchar(150) NOT NULL,
+  `phone` varchar(40) DEFAULT NULL,
+  `service_type` varchar(100) NOT NULL COMMENT 'যেমন: Web, Mobile, Semicon, Embedded, Cloud, AI',
+  `project_title` varchar(200) DEFAULT NULL,
+  `estimated_budget` varchar(80) DEFAULT NULL COMMENT 'যেমন: $5k - $10k বা ৳1,00,000',
+  `timeline` varchar(80) DEFAULT NULL COMMENT 'যেমন: 1-3 Months',
+  `requirements` text NOT NULL COMMENT 'প্রজেক্ট বা সার্ভিসের বিস্তারিত চাহিদা',
+  `attachment_path` varchar(255) DEFAULT NULL COMMENT 'RFP / Brief / Spec ফাইল পাথ',
+  `status` enum('pending','reviewing','quoted','approved','rejected') NOT NULL DEFAULT 'pending',
   `quoted_amount` decimal(12,2) DEFAULT NULL,
-  `admin_note` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `admin_note` text DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ক্লায়েন্ট কোটেশন রিকোয়েস্টসমূহ';
@@ -948,10 +1012,10 @@ INSERT INTO `quotations` (`id`, `quotation_no`, `full_name`, `company_name`, `em
 
 CREATE TABLE `roles` (
   `id` int(10) UNSIGNED NOT NULL,
-  `name` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'রোলের নাম (দেখানোর জন্য)',
-  `slug` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'কোডে ব্যবহারের নাম, যেমন super_admin',
-  `user_type` enum('staff','customer') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'staff' COMMENT 'এই রোল কোন ধরনের ইউজারের জন্য',
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(60) NOT NULL COMMENT 'রোলের নাম (দেখানোর জন্য)',
+  `slug` varchar(60) NOT NULL COMMENT 'কোডে ব্যবহারের নাম, যেমন super_admin',
+  `user_type` enum('staff','customer') NOT NULL DEFAULT 'staff' COMMENT 'এই রোল কোন ধরনের ইউজারের জন্য',
+  `description` varchar(255) DEFAULT NULL,
   `permissions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT 'অনুমতির তালিকা, যেমন ["projects.edit","menus.edit"]' CHECK (json_valid(`permissions`)),
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='অ্যাডমিন রোল';
@@ -1014,7 +1078,7 @@ CREATE TABLE `settings` (
   `dateformat` varchar(50) NOT NULL,
   `expiry_date` date DEFAULT NULL,
   `subscription_status` tinyint(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `settings`
@@ -1031,14 +1095,14 @@ INSERT INTO `settings` (`id`, `title`, `name`, `name_bn`, `short_description`, `
 
 CREATE TABLE `staff` (
   `id` int(10) UNSIGNED NOT NULL,
-  `full_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `designation` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'পদবি',
-  `mobile_number` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'মোবাইল নম্বর',
-  `email` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `linkedin_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `facebook_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `bio` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `avatar_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `full_name` varchar(120) NOT NULL,
+  `designation` varchar(100) DEFAULT NULL COMMENT 'পদবি',
+  `mobile_number` varchar(30) DEFAULT NULL COMMENT 'মোবাইল নম্বর',
+  `email` varchar(150) DEFAULT NULL,
+  `linkedin_url` varchar(255) DEFAULT NULL,
+  `facebook_url` varchar(255) DEFAULT NULL,
+  `bio` text DEFAULT NULL,
+  `avatar_path` varchar(255) DEFAULT NULL,
   `sort_order` int(11) NOT NULL DEFAULT 0,
   `is_show` tinyint(1) NOT NULL DEFAULT 0 COMMENT '1 = Show on Home Page, 0 = Hide',
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -1156,6 +1220,21 @@ ALTER TABLE `cms_page_cards`
 ALTER TABLE `cms_page_highlights`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_cms_page_highlights_page_sort` (`page_id`,`sort_order`);
+
+--
+-- Indexes for table `cms_projects`
+--
+ALTER TABLE `cms_projects`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_project_slug` (`slug`),
+  ADD KEY `idx_category_id` (`category_id`);
+
+--
+-- Indexes for table `cms_project_categories`
+--
+ALTER TABLE `cms_project_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_cat_slug` (`slug`);
 
 --
 -- Indexes for table `contact_messages`
@@ -1302,7 +1381,7 @@ ALTER TABLE `staff`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=113;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=114;
 
 --
 -- AUTO_INCREMENT for table `cms_about`
@@ -1314,25 +1393,25 @@ ALTER TABLE `cms_about`
 -- AUTO_INCREMENT for table `cms_about_cards`
 --
 ALTER TABLE `cms_about_cards`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
 
 --
 -- AUTO_INCREMENT for table `cms_about_expertise`
 --
 ALTER TABLE `cms_about_expertise`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT for table `cms_about_stats`
 --
 ALTER TABLE `cms_about_stats`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `cms_about_tabs`
 --
 ALTER TABLE `cms_about_tabs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `cms_clients`
@@ -1375,6 +1454,18 @@ ALTER TABLE `cms_page_cards`
 --
 ALTER TABLE `cms_page_highlights`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+
+--
+-- AUTO_INCREMENT for table `cms_projects`
+--
+ALTER TABLE `cms_projects`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `cms_project_categories`
+--
+ALTER TABLE `cms_project_categories`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
@@ -1506,6 +1597,12 @@ ALTER TABLE `cms_page_cards`
 --
 ALTER TABLE `cms_page_highlights`
   ADD CONSTRAINT `fk_cms_page_highlights_page` FOREIGN KEY (`page_id`) REFERENCES `cms_pages` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `cms_projects`
+--
+ALTER TABLE `cms_projects`
+  ADD CONSTRAINT `fk_projects_category` FOREIGN KEY (`category_id`) REFERENCES `cms_project_categories` (`id`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `legal_sections`

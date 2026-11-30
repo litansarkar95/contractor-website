@@ -216,243 +216,118 @@
             </div>
         </section>
 
-        <section id="projects">
-            <div class="container">
-                <div class="sec-head reveal">
-                    <span class="eyebrow">আমাদের পোর্টফোলিও</span>
-                    <h2>সম্পন্ন ও চলমান প্রজেক্ট</h2>
-                    <div class="bar"></div>
-                </div>
-                <div class="filter-btns reveal" role="group" aria-label="প্রজেক্ট ফিল্টার">
-                    <button type="button" data-filter="all" class="active">সব</button>
-                    <button type="button" data-filter="done">সম্পন্ন</button>
-                    <button type="button" data-filter="running">চলমান</button>
-                    <button type="button" data-filter="road">রাস্তা</button>
-                    <button type="button" data-filter="bridge">ব্রিজ/সেতু</button>
-                    <button type="button" data-filter="other">অন্যান্য</button>
-                </div>
-                <div class="row g-4" id="projectGrid">
-                    <div class="col-sm-6 col-lg-4" data-tags="road done">
-                        <article class="project reveal">
-                            <a class="thumb" href="project-details.html" tabindex="-1" aria-hidden="true"
-                                ><span class="badge-st st-done">সম্পন্ন</span
-                                ><img src="images/g1.svg" alt="বাঘা–চারঘাট সংযোগ সড়ক উন্নয়ন" loading="lazy"
-                            /></a>
+     <?php
+if (!function_exists('en_to_bn_num')) {
+    function en_to_bn_num($number)
+    {
+        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        $bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return str_replace($en, $bn, (string) $number);
+    }
+}
+?>
+
+<section id="projects">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="eyebrow">আমাদের পোর্টফোলিও</span>
+            <h2>সম্পন্ন ও চলমান প্রজেক্ট</h2>
+            <div class="bar"></div>
+        </div>
+
+        <div class="filter-btns reveal" role="group" aria-label="প্রজেক্ট ফিল্টার">
+            <button type="button" data-filter="all" class="active">সব</button>
+            <button type="button" data-filter="done">সম্পন্ন</button>
+            <button type="button" data-filter="running">চলমান</button>
+            <?php if (!empty($project_categories)): ?>
+                <?php foreach ($project_categories as $cat): ?>
+                    <button type="button" data-filter="<?= html_escape($cat->slug) ?>">
+                        <?= html_escape($cat->name) ?>
+                    </button>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+
+        <div class="row g-4" id="projectGrid">
+            <?php if (!empty($projects)): ?>
+                <?php $delays = [0, 100, 200]; ?>
+                <?php foreach ($projects as $idx => $p): ?>
+                    <?php
+                    $is_done   = ($p->status === 'done');
+                    $cat_slug  = !empty($p->category_slug) ? $p->category_slug : 'other';
+                    $tags      = trim($cat_slug . ' ' . $p->status);
+                    $delay     = $delays[$idx % 3];
+                    $details_url = site_url('project-details/' . $p->slug);
+
+                    $img_src = base_url('images/g1.svg');
+                    if (!empty($p->image)) {
+                        $img_src = preg_match('/^(https?:\/\/|\/)/i', $p->image)
+                            ? $p->image
+                            : base_url($p->image);
+                    }
+                    ?>
+                    <div class="col-sm-6 col-lg-4" data-tags="<?= html_escape($tags) ?>">
+                        <article class="project reveal"<?= $delay > 0 ? ' data-delay="' . $delay . '"' : '' ?>>
+                            <a class="thumb" href="<?= $details_url ?>" tabindex="-1" aria-hidden="true">
+                                <?php if ($is_done): ?>
+                                    <span class="badge-st st-done">সম্পন্ন</span>
+                                <?php else: ?>
+                                    <span class="badge-st st-run">চলমান</span>
+                                <?php endif; ?>
+                                <img src="<?= html_escape($img_src) ?>" alt="<?= html_escape($p->title) ?>" loading="lazy" />
+                            </a>
+
                             <div class="body">
-                                <h5><a href="project-details.html">বাঘা–চারঘাট সংযোগ সড়ক উন্নয়ন</a></h5>
+                                <h5><a href="<?= $details_url ?>"><?= html_escape($p->title) ?></a></h5>
                                 <ul class="meta">
                                     <li>
-                                        <i class="bi bi-building"></i><span>নিয়োগকারী: <strong>এলজিইডি</strong></span>
+                                        <i class="bi bi-building"></i><span>নিয়োগকারী: <strong><?= html_escape($p->client) ?></strong></span>
                                     </li>
                                     <li>
-                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong>রাজশাহী</strong></span>
+                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong><?= html_escape($p->location) ?></strong></span>
                                     </li>
                                     <li>
-                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong>৪.৫ কি.মি.</strong></span>
+                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong><?= html_escape($p->quantity) ?></strong></span>
                                     </li>
                                     <li>
-                                        <i class="bi bi-cash-stack"></i
-                                        ><span>চুক্তি মূল্য: <strong>৳ ৩.২ কোটি</strong></span>
+                                        <i class="bi bi-cash-stack"></i><span>চুক্তি মূল্য: <strong><?= html_escape($p->contract_value) ?></strong></span>
                                     </li>
                                     <li>
-                                        <i class="bi bi-calendar-check"></i
-                                        ><span>সময়কাল: <strong>২০২৩ – ২০২৪</strong></span>
+                                        <i class="bi bi-calendar-check"></i><span>সময়কাল: <strong><?= html_escape($p->duration) ?></strong></span>
                                     </li>
                                 </ul>
 
-                                <a class="more" href="project-details.html"
-                                    >বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i
-                                ></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-lg-4" data-tags="bridge done">
-                        <article class="project reveal" data-delay="100">
-                            <a class="thumb" href="project-details.html" tabindex="-1" aria-hidden="true"
-                                ><span class="badge-st st-done">সম্পন্ন</span
-                                ><img src="images/g2.svg" alt="৬০ মিটার আরসিসি গার্ডার ব্রিজ নির্মাণ" loading="lazy"
-                            /></a>
-                            <div class="body">
-                                <h5><a href="project-details.html">৬০ মিটার আরসিসি গার্ডার ব্রিজ নির্মাণ</a></h5>
-                                <ul class="meta">
-                                    <li>
-                                        <i class="bi bi-building"></i><span>নিয়োগকারী: <strong>সওজ</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong>নাটোর</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong>৬০ মিটার</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-cash-stack"></i
-                                        ><span>চুক্তি মূল্য: <strong>৳ ৫.৮ কোটি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-calendar-check"></i
-                                        ><span>সময়কাল: <strong>২০২২ – ২০২৪</strong></span>
-                                    </li>
-                                </ul>
+                                <?php if (!$is_done && $p->progress !== null): ?>
+                                    <?php $prog = max(0, min(100, (int) $p->progress)); ?>
+                                    <div class="prog">
+                                        <div class="d-flex justify-content-between">
+                                            <span>অগ্রগতি</span><b><?= en_to_bn_num($prog) ?>%</b>
+                                        </div>
+                                        <div class="pbar"><i style="--w: <?= $prog ?>%"></i></div>
+                                    </div>
+                                <?php endif; ?>
 
-                                <a class="more" href="project-details.html"
-                                    >বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i
-                                ></a>
+                                <a class="more" href="<?= $details_url ?>">
+                                    বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i>
+                                </a>
                             </div>
                         </article>
                     </div>
-                    <div class="col-sm-6 col-lg-4" data-tags="bridge running">
-                        <article class="project reveal" data-delay="200">
-                            <a class="thumb" href="project-details.html" tabindex="-1" aria-hidden="true"
-                                ><span class="badge-st st-run">চলমান</span
-                                ><img src="images/g5.svg" alt="পিসি গার্ডার সেতু নির্মাণ প্রকল্প" loading="lazy"
-                            /></a>
-                            <div class="body">
-                                <h5><a href="project-details.html">পিসি গার্ডার সেতু নির্মাণ প্রকল্প</a></h5>
-                                <ul class="meta">
-                                    <li>
-                                        <i class="bi bi-building"></i><span>নিয়োগকারী: <strong>এলজিইডি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong>সিরাজগঞ্জ</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong>৯০ মিটার</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-cash-stack"></i
-                                        ><span>চুক্তি মূল্য: <strong>৳ ৮.৪ কোটি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-calendar-check"></i
-                                        ><span>সময়কাল: <strong>২০২৬ – চলমান</strong></span>
-                                    </li>
-                                </ul>
-                                <div class="prog">
-                                    <div class="d-flex justify-content-between"><span>অগ্রগতি</span><b>৪৫%</b></div>
-                                    <div class="pbar"><i style="--w: 45%"></i></div>
-                                </div>
-                                <a class="more" href="project-details.html"
-                                    >বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i
-                                ></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-lg-4" data-tags="other running">
-                        <article class="project reveal">
-                            <a class="thumb" href="project-details.html" tabindex="-1" aria-hidden="true"
-                                ><span class="badge-st st-run">চলমান</span
-                                ><img src="images/g9.svg" alt="শহরের সড়ক সংস্কার (রোলার কাজ)" loading="lazy"
-                            /></a>
-                            <div class="body">
-                                <h5><a href="project-details.html">শহরের সড়ক সংস্কার (রোলার কাজ)</a></h5>
-                                <ul class="meta">
-                                    <li>
-                                        <i class="bi bi-building"></i
-                                        ><span>নিয়োগকারী: <strong>সিটি কর্পোরেশন</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong>রাজশাহী</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong>৫ কি.মি.</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-cash-stack"></i
-                                        ><span>চুক্তি মূল্য: <strong>৳ ৩.৭ কোটি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-calendar-check"></i
-                                        ><span>সময়কাল: <strong>২০২৬ – চলমান</strong></span>
-                                    </li>
-                                </ul>
-                                <div class="prog">
-                                    <div class="d-flex justify-content-between"><span>অগ্রগতি</span><b>৭৮%</b></div>
-                                    <div class="pbar"><i style="--w: 78%"></i></div>
-                                </div>
-                                <a class="more" href="project-details.html"
-                                    >বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i
-                                ></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-lg-4" data-tags="road running">
-                        <article class="project reveal" data-delay="100">
-                            <a class="thumb" href="project-details.html" tabindex="-1" aria-hidden="true"
-                                ><span class="badge-st st-run">চলমান</span
-                                ><img src="images/g3.svg" alt="উপজেলা সড়ক প্রশস্তকরণ ও পুনর্নির্মাণ" loading="lazy"
-                            /></a>
-                            <div class="body">
-                                <h5><a href="project-details.html">উপজেলা সড়ক প্রশস্তকরণ ও পুনর্নির্মাণ</a></h5>
-                                <ul class="meta">
-                                    <li>
-                                        <i class="bi bi-building"></i><span>নিয়োগকারী: <strong>এলজিইডি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong>পাবনা</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong>৭ কি.মি.</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-cash-stack"></i
-                                        ><span>চুক্তি মূল্য: <strong>৳ ৬.১ কোটি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-calendar-check"></i
-                                        ><span>সময়কাল: <strong>২০২৬ – চলমান</strong></span>
-                                    </li>
-                                </ul>
-                                <div class="prog">
-                                    <div class="d-flex justify-content-between"><span>অগ্রগতি</span><b>৬২%</b></div>
-                                    <div class="pbar"><i style="--w: 62%"></i></div>
-                                </div>
-                                <a class="more" href="project-details.html"
-                                    >বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i
-                                ></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-sm-6 col-lg-4" data-tags="other done">
-                        <article class="project reveal" data-delay="200">
-                            <a class="thumb" href="project-details.html" tabindex="-1" aria-hidden="true"
-                                ><span class="badge-st st-done">সম্পন্ন</span
-                                ><img src="images/g4.svg" alt="বক্স কালভার্ট ও ড্রেনেজ ব্যবস্থা নির্মাণ" loading="lazy"
-                            /></a>
-                            <div class="body">
-                                <h5><a href="project-details.html">বক্স কালভার্ট ও ড্রেনেজ ব্যবস্থা নির্মাণ</a></h5>
-                                <ul class="meta">
-                                    <li>
-                                        <i class="bi bi-building"></i><span>নিয়োগকারী: <strong>পৌরসভা</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-geo-alt"></i><span>স্থান: <strong>বগুড়া</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-rulers"></i><span>পরিমাণ: <strong>১২ টি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-cash-stack"></i
-                                        ><span>চুক্তি মূল্য: <strong>৳ ১.৯ কোটি</strong></span>
-                                    </li>
-                                    <li>
-                                        <i class="bi bi-calendar-check"></i><span>সময়কাল: <strong>২০২৫</strong></span>
-                                    </li>
-                                </ul>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="col-12 text-center text-muted py-4">
+                    কোনো প্রজেক্ট পাওয়া যায়নি।
+                </div>
+            <?php endif; ?>
+        </div>
 
-                                <a class="more" href="project-details.html"
-                                    >বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i
-                                ></a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <div class="text-center mt-5 reveal">
-                    <a href="projects.html" class="btn btn-navy"
-                        >সব প্রজেক্ট দেখুন <i class="bi bi-arrow-right ms-1"></i
-                    ></a>
-                </div>
-            </div>
-        </section>
+        <div class="text-center mt-5 reveal">
+            <a href="<?= site_url('projects') ?>" class="btn btn-navy">
+                সব প্রজেক্ট দেখুন <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</section>
 
         <section id="process" class="dark-sec">
             <div class="container">
@@ -494,7 +369,7 @@
                 </div>
             </div>
         </section>
-
+  <?php if (!empty($photos)): ?>
         <section id="gallery-preview">
             <div class="container">
                 <div class="sec-head reveal">
@@ -503,34 +378,25 @@
                     <div class="bar"></div>
                 </div>
                 <div class="row g-3">
+                       <?php $idx = 1; foreach ($photos as $p): ?>
                     <div class="col-6 col-lg-4 reveal">
                         <a class="g-tile" href="gallery.html"
-                            ><img src="images/g1.svg" alt="সড়ক প্রজেক্ট" loading="lazy" /><span class="cap"
-                                ><b>বাঘা–চারঘাট সংযোগ সড়ক</b><small>রাজশাহী</small></span
+                            ><img src="<?= $p->image_path ?>" alt="<?= $p->title ?>" loading="lazy" /><span class="cap"
+                                ><b><?= $p->title ?></b>
+                                <!-- <small>রাজশাহী</small> -->
+                                </span
                             ></a
                         >
                     </div>
-                    <div class="col-6 col-lg-4 reveal">
-                        <a class="g-tile" href="gallery.html"
-                            ><img src="images/g2.svg" alt="ব্রিজ প্রজেক্ট" loading="lazy" /><span class="cap"
-                                ><b>আরসিসি গার্ডার ব্রিজ</b><small>নাটোর</small></span
-                            ></a
-                        >
-                    </div>
-                    <div class="col-6 col-lg-4 reveal">
-                        <a class="g-tile" href="gallery.html"
-                            ><img src="images/g3.svg" alt="সড়ক পুনর্নির্মাণ" loading="lazy" /><span class="cap"
-                                ><b>উপজেলা সড়ক পুনর্নির্মাণ</b><small>পাবনা</small></span
-                            ></a
-                        >
-                    </div>
+                     <?php $idx++; endforeach; ?>
+                   
                 </div>
                 <div class="text-center mt-4 reveal">
-                    <a href="gallery.html" class="btn btn-gold">পুরো গ্যালারি দেখুন</a>
+                    <a href="<?= base_url() ?>gallery" class="btn btn-gold">পুরো গ্যালারি দেখুন</a>
                 </div>
             </div>
         </section>
-
+    <?php endif; ?>
         <section class="cta-band">
             <div class="container">
                 <div class="row align-items-center g-3">
@@ -594,12 +460,12 @@
 
         <section id="docs">
             <div class="container">
-                <div class="sec-head reveal">
+                <!-- <div class="sec-head reveal">
                     <span class="eyebrow">বৈধতা ও পরিচিতি</span>
                     <h2>লাইসেন্স, নিবন্ধন ও ক্লায়েন্ট</h2>
                     <div class="bar"></div>
-                </div>
-                <div class="row g-3 mb-5">
+                </div> -->
+                <!-- <div class="row g-3 mb-5">
                     <div class="col-sm-6 col-lg-4 col-xl-3">
                         <div class="cert reveal">
                             <div class="ico"><i class="bi bi-file-earmark-text"></i></div>
@@ -672,27 +538,20 @@
                             </dl>
                         </div>
                     </div>
-                </div>
+                </div> -->
                 <div class="text-center mb-3 reveal"><h5>যাদের সাথে কাজ করেছি</h5></div>
                 <div class="marquee reveal" aria-label="আমাদের ক্লায়েন্ট">
                     <div class="marquee-track">
-                        <span class="client-chip">স্থানীয় সরকার প্রকৌশল অধিদপ্তর (এলজিইডি)</span
-                        ><span class="client-chip">সড়ক ও জনপথ অধিদপ্তর</span
-                        ><span class="client-chip">পানি উন্নয়ন বোর্ড</span
-                        ><span class="client-chip">সিটি কর্পোরেশন</span><span class="client-chip">পৌরসভা</span
-                        ><span class="client-chip">উপজেলা পরিষদ</span
-                        ><span class="client-chip">বেসরকারি প্রতিষ্ঠান</span
-                        ><span class="client-chip">স্থানীয় সরকার প্রকৌশল অধিদপ্তর (এলজিইডি)</span
-                        ><span class="client-chip">সড়ক ও জনপথ অধিদপ্তর</span
-                        ><span class="client-chip">পানি উন্নয়ন বোর্ড</span
-                        ><span class="client-chip">সিটি কর্পোরেশন</span><span class="client-chip">পৌরসভা</span
-                        ><span class="client-chip">উপজেলা পরিষদ</span
-                        ><span class="client-chip">বেসরকারি প্রতিষ্ঠান</span>
+                         <?php foreach ($clients as $c){ ?>
+                        <span class="client-chip"><?= html_escape($c->name) ?></span
+                        >
+                           <?php } ?>
+                      
                     </div>
                 </div>
-                <div class="text-center mt-4 reveal">
+                <!-- <div class="text-center mt-4 reveal">
                     <a href="certificates.html" class="btn btn-outline-navy">সব সনদ দেখুন</a>
-                </div>
+                </div> -->
             </div>
         </section>
 
@@ -707,19 +566,19 @@
                         </p>
                         <div class="c-item">
                             <div class="ico"><i class="bi bi-telephone"></i></div>
-                            <div><small>ফোন</small><a href="tel:+8801XXXXXXXXX">+৮৮০ ১XXX-XXXXXX</a></div>
+                            <div><small>ফোন</small><a href="tel:<?= $site['phone'] ?>"><?= $site['phone'] ?></a></div>
                         </div>
                         <div class="c-item">
                             <div class="ico"><i class="bi bi-envelope"></i></div>
-                            <div><small>ইমেইল</small><a href="mailto:info@example.com">info@example.com</a></div>
+                            <div><small>ইমেইল</small><a href="mailto:<?= $site['email'] ?>"><?= $site['email'] ?></a></div>
                         </div>
                         <div class="c-item">
                             <div class="ico"><i class="bi bi-geo-alt"></i></div>
-                            <div><small>ঠিকানা</small><span>আপনার এলাকা, রাজশাহী, বাংলাদেশ</span></div>
+                            <div><small>ঠিকানা</small><span><?= $site['address'] ?></span></div>
                         </div>
                         <div class="c-item">
                             <div class="ico"><i class="bi bi-clock"></i></div>
-                            <div><small>অফিস সময়</small><span>শনি – বৃহস্পতি, সকাল ৯টা – সন্ধ্যা ৬টা</span></div>
+                            <div><small>অফিস সময়</small><span><?= $site['office_hours'] ?></span></div>
                         </div>
                     </div>
                     <div class="col-lg-7 reveal" data-delay="150">

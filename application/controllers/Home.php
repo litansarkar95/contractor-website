@@ -15,7 +15,9 @@ class Home extends Public_Controller
 
     $embedded_page  = $embedded_data['page'];
     $embedded_cards = $embedded_data['cards'];
- 
+
+
+
     $data = array(
          'title'               => 'Home',
          'description'         => isset($site['short_description']) ? $site['short_description'] : '',
@@ -25,7 +27,12 @@ class Home extends Public_Controller
          'team_members'        => $this->site_model->get_home_team(6),
          'about'               => $this->site_model->get_about_data(),
          'stats'               => $this->site_model->get_about_stats(),
-         'journey_stats'       => $this->db->order_by('sort_order', 'ASC')->get('cms_about_stats')->result(),
+         'project_categories'  => $this->site_model->get_active_categories(),
+         'foundation_cards'    => $this->site_model->get_cards_by_section('foundation'),
+         'process_cards'       => $this->site_model->get_cards_by_section('process'),
+         'projects'            => $this->site_model->get_active_projects(6),
+         'journey_items'       => $this->site_model->get_journey_items(),
+         'photos'              => $this->db->order_by('sort_order', 'ASC')->get('gallery_items')->result(),
          'semicon_page'        => $semicon_page,
          'semicon_cards'       => $semicon_cards,
          'embedded_page'       => $embedded_page,

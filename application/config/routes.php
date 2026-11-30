@@ -24,3 +24,5 @@ $route['terms-and-conditions'] = 'home/legal/terms-and-conditions';
 // future add  legal page 
 $route['legal/(:any)']         = 'home/legal/$1';
 $route['faq'] = 'home/faq';
+
+$route['project-details/(:any)'] = 'projects/details/$1';
