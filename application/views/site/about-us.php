@@ -60,34 +60,47 @@ $delays = [0, 100, 200, 300];
     </div>
 </section>
 
-<section>
-    <div class="container">
+<?php if (!empty($about)): ?>
+    <section id="about">
+      <div class="container">
         <div class="row g-5 align-items-center">
-            <div class="col-lg-6 reveal">
-                <div class="collage">
-                    <img class="c1" src="<?= html_escape($about_img) ?>" alt="<?= html_escape($heading) ?>" loading="lazy">
-                    <img class="c2" src="<?= html_escape($secondary_img) ?>" alt="সড়ক নির্মাণ" loading="lazy">
-                    <div class="exp-badge"><b><?= html_escape($exp_years) ?></b><span>বছরের অভিজ্ঞতা</span></div>
-                </div>
+          <div class="col-lg-6 reveal">
+            <div class="collage">
+              <img
+                class="c1"
+                src="<?= $about->image_path?>"
+                alt="<?= $about->heading ?>"
+                loading="lazy" /><img
+                class="c2"
+                src="<?= $about->secondary_image ?>"
+                alt="<?= $about->heading ?>"
+                loading="lazy" />
+              <!-- <div class="exp-badge"><b>১২+</b><span>বছরের অভিজ্ঞতা</span></div> -->
             </div>
-            <div class="col-lg-6 reveal" data-delay="150">
-                <div class="sec-head text-start m-0 mb-3" style="max-width:none">
-                    <span class="eyebrow"><?= html_escape($eyebrow) ?></span>
-                    <h2><?= html_escape($heading) ?></h2>
-                </div>
-                <p class="text-muted"><?= nl2br(html_escape($description)) ?></p>
-
-                <?php if (!empty($tick_points)): ?>
-                    <ul class="check mt-3">
-                        <?php foreach ($tick_points as $tp): ?>
-                            <li><i class="bi bi-check-circle-fill"></i> <?= html_escape($tp) ?></li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
+          </div>
+          <div class="col-lg-6 reveal" data-delay="150">
+            <div class="sec-head text-start m-0 mb-3" style="max-width: none">
+              <span class="eyebrow"><?= $about->eyebrow ?></span>
+              <h2><?= $about->heading ?></h2>
             </div>
+            <p class="text-muted">
+         <?= nl2br(html_escape(trim((string) $about->description))) ?>
+            </p>
+           <?php if (!empty($tick_lines)): ?>
+                        <ul class="check mt-3 mb-4">
+                            <?php foreach ($tick_lines as $point): ?>
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i> <?= html_escape($point) ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                    
+          </div>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
+    <?php endif; ?>
 
 <?php if (!empty($foundation_cards)): ?>
     <section class="bg-soft">
@@ -109,7 +122,7 @@ $delays = [0, 100, 200, 300];
 <?php endif; ?>
 
 <?php if (!empty($stats)): ?>
-    <section class="dark-sec stat-dark" style="padding:64px 0">
+    <!-- <section class="dark-sec stat-dark" style="padding:64px 0">
         <div class="container">
             <div class="row g-0">
                 <?php
@@ -130,7 +143,7 @@ $delays = [0, 100, 200, 300];
                 <?php endforeach; ?>
             </div>
         </div>
-    </section>
+    </section> -->
 <?php endif; ?>
 
 <?php if (!empty($journey_items)): ?>
@@ -144,8 +157,8 @@ $delays = [0, 100, 200, 300];
             <div class="timeline">
                 <?php foreach ($journey_items as $item): ?>
                     <div class="tl-item reveal">
-                        <span class="tl-year"><?= en_to_bn_num((int) $item->count_to) ?></span>
-                        <h5><?= html_escape($item->suffix) ?></h5>
+                        <span class="tl-year"><?= en_to_bn_num((int) $item->count_to) ?> <?= html_escape($item->suffix) ?></span>
+                        <h5></h5>
                         <p><?= html_escape($item->label) ?></p>
                     </div>
                 <?php endforeach; ?>

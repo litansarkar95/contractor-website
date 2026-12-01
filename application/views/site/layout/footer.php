@@ -2,7 +2,7 @@
             <div class="container">
                 <div class="row g-4">
                     <div class="col-lg-4 col-md-12">
-                        <a class="navbar-brand mb-3" href="index.html"
+                        <a class="navbar-brand mb-3" href="<?= base_url(); ?>"
                             ><span class="brand-mark"><i class="bi bi-bricks"></i></span
                             ><span class="brand-text"><?= $site['name'] ?> <br><p style="font-size:11px"><?= $site['short_description'] ?>   </p></span></a
                         >

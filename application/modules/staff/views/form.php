@@ -129,7 +129,7 @@ $roles   = !empty($roles) ? $roles : [];
             </div>
             <div class="col-12 mb-3">
                 <label class="form-label">Bio</label>
-                <textarea name="bio" rows="4" class="form-control" required><?= set_value('bio', $about->bio ?? '') ?></textarea>
+                <textarea name="bio" rows="4" class="form-control" ><?= set_value('bio', $row->bio ?? '') ?></textarea>
             </div>
 
 

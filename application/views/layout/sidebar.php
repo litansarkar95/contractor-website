@@ -10,7 +10,7 @@
                     >
                 </li>
        <?php 
-                    $id_card_setup = ['cms_menu', 'cms_hero','cms_hero_card','cms_pages', 'cms_clients','cms_about'];
+                    $id_card_setup = ['cms_menu', 'cms_hero','cms_hero_card','cms_pages', 'cms_clients','cms_about','cms_service','cms_projects'];
                     $is_active = in_array($active, $id_card_setup);
                 ?>
                  <li >
@@ -23,8 +23,10 @@
                         <li><a href="<?= base_url(); ?>admin/cms_menu" class="<?php echo ($active == 'cms_menu') ? 'active' : ''; ?>">CMS Menu </a></li>
                         <li><a href="<?= base_url(); ?>admin/cms_hero" class="<?php echo ($active == 'cms_hero') ? 'active' : ''; ?>">CMS Hero </a></li>
                         <li><a href="<?= base_url(); ?>admin/cms_hero/card" class="<?php echo ($active == 'cms_hero_card') ? 'active' : ''; ?>">CMS Hero Card </a></li>
-                        <li><a href="<?= base_url(); ?>admin/cms_pages" class="<?php echo ($active == 'cms_pages') ? 'active' : ''; ?>">CMS Page </a></li>
+                        <!-- <li><a href="<?= base_url(); ?>admin/cms_pages" class="<?php echo ($active == 'cms_pages') ? 'active' : ''; ?>">CMS Page </a></li> -->
+                        <li><a href="<?= base_url(); ?>admin/cms_projects" class="<?php echo ($active == 'cms_projects') ? 'active' : ''; ?>">CMS Projects </a></li>
                         <li><a href="<?= base_url(); ?>admin/cms_clients" class="<?php echo ($active == 'cms_clients') ? 'active' : ''; ?>">CMS Clients </a></li>
+                        <li><a href="<?= base_url(); ?>admin/cms_work_types" class="<?php echo ($active == 'cms_service') ? 'active' : ''; ?>">CMS Service </a></li>
                         <li><a href="<?= base_url(); ?>admin/cms_about" class="<?php echo ($active == 'cms_about') ? 'active' : ''; ?>">CMS About </a></li>
                      
                     </ul>

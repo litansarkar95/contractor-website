@@ -16,7 +16,7 @@ class Home extends Public_Controller
     $embedded_page  = $embedded_data['page'];
     $embedded_cards = $embedded_data['cards'];
 
-
+   
 
     $data = array(
          'title'               => 'Home',
@@ -28,8 +28,8 @@ class Home extends Public_Controller
          'about'               => $this->site_model->get_about_data(),
          'stats'               => $this->site_model->get_about_stats(),
          'project_categories'  => $this->site_model->get_active_categories(),
-         'foundation_cards'    => $this->site_model->get_cards_by_section('foundation'),
-         'process_cards'       => $this->site_model->get_cards_by_section('process'),
+         //'foundation_cards'    => $this->site_model->get_cards_by_section('foundation'),
+         //'process_cards'       => $this->site_model->get_cards_by_section('process'),
          'projects'            => $this->site_model->get_active_projects(6),
          'journey_items'       => $this->site_model->get_journey_items(),
          'photos'              => $this->db->order_by('sort_order', 'ASC')->get('gallery_items')->result(),

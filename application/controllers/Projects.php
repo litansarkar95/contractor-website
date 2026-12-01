@@ -9,7 +9,24 @@ class Projects extends Public_Controller
  
         $this->load->helper(['url', 'security', 'text']);
     }
+public function index()
+{
 
+    $site = isset($this->data['site']) ? $this->data['site'] : array();
+ 
+
+    $data = array(
+         'title'               => 'Project',
+         'description'         => isset($site['short_description']) ? $site['short_description'] : '',
+         'project_categories'  => $this->site_model->get_active_categories(),
+         'projects'            => $this->site_model->get_active_projects(),
+         'page'                => 'about',
+         'site'                => $site 
+    );
+
+    $data['content'] = $this->load->view('site/project', $data, TRUE);
+    $this->load->view('site/layout/master', $data);
+}
     public function details($slug = '')
     {
         $slug = trim((string) $slug);

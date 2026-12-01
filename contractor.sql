@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 11:28 AM
+-- Generation Time: Dec 01, 2026 at 07:05 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -158,7 +158,10 @@ INSERT INTO `audit_logs` (`id`, `user_id`, `action`, `entity_type`, `entity_id`,
 (110, 13, 'login', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:11:21'),
 (111, 13, 'logout', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:12:59'),
 (112, 13, 'login', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 22:13:05'),
-(113, 7, 'login', 'login_credential', 7, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 12:18:08');
+(113, 7, 'login', 'login_credential', 7, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 12:18:08'),
+(114, 7, 'login', 'login_credential', 7, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 09:57:25'),
+(115, 7, 'logout', 'login_credential', 7, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 11:51:32'),
+(116, 13, 'login', 'login_credential', 13, NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 11:51:48');
 
 -- --------------------------------------------------------
 
@@ -425,21 +428,17 @@ INSERT INTO `cms_menu` (`id`, `is_admin`, `parent_id`, `location`, `title`, `url
 (16, 1, NULL, 'header', 'পরিচিতি', 'about', NULL, NULL, NULL, '_self', 1, 1, 2, '2026-11-20 11:40:15', '2026-11-30 14:37:08'),
 (18, 1, 36, 'header', 'Our Team', '#', NULL, NULL, NULL, '_self', 0, 1, 2, '2026-11-20 11:40:15', '2026-11-23 10:35:17'),
 (20, 0, 16, 'header', 'আমাদের সম্পর্কে', 'about', NULL, NULL, NULL, '_self', 0, 1, 1, '2026-11-20 11:40:15', '2026-11-27 23:14:29'),
-(21, 1, 36, 'header', 'গ্যালারি', '#', NULL, NULL, NULL, '_self', 0, 1, 6, '2026-11-20 11:40:15', '2026-11-27 15:26:41'),
-(22, 1, NULL, 'header', 'যোগাযোগ', '#', NULL, NULL, NULL, '_self', 0, 1, 7, '2026-11-20 11:40:15', '2026-11-27 23:18:18'),
+(21, 1, NULL, 'header', 'গ্যালারি', 'gallery', NULL, NULL, NULL, '_self', 0, 1, 6, '2026-11-20 11:40:15', '2026-12-01 11:23:55'),
+(22, 1, NULL, 'header', 'যোগাযোগ', 'contact', NULL, NULL, NULL, '_self', 0, 1, 7, '2026-11-20 11:40:15', '2026-12-01 09:43:49'),
 (23, 0, NULL, 'header', 'কোটেশন চান', 'quotation', NULL, NULL, NULL, '_self', 0, 1, 8, '2026-11-20 11:40:15', '2026-11-27 23:18:40'),
 (24, 0, NULL, 'sidebar', 'FAQ', 'faq', NULL, NULL, NULL, '_self', 0, 1, 5, '2026-11-21 14:36:56', '2026-11-23 09:25:01'),
 (25, 0, NULL, 'footer', 'Career', '#', NULL, NULL, NULL, '_self', 0, 1, 14, '2026-11-21 14:37:16', '2026-11-21 14:37:16'),
 (26, 1, NULL, 'sidebar', 'Privacy Policy', 'privacy-policy', NULL, NULL, NULL, '_self', 1, 1, 8, '2026-11-21 14:37:36', '2026-11-23 09:16:15'),
 (27, 0, NULL, 'footer', 'যোগাযোগ', 'contact', NULL, NULL, NULL, '_self', 0, 1, 9, '2026-11-21 14:37:51', '2026-11-27 23:18:06'),
-(28, 0, NULL, 'header', 'কাজের ধরন', 'page/semicon-services', 11, NULL, NULL, '_self', 0, 1, 3, '2026-11-22 10:38:38', '2026-11-27 15:27:12'),
-(29, 0, 28, 'header', 'রাস্তা নির্মাণ', 'page/semicon-services', 11, 'bi bi-grid', NULL, '_self', 0, 1, 1, '2026-11-22 11:36:02', '2026-11-27 23:15:54'),
-(30, 0, 28, 'header', 'ব্রিজ ও সেতু', 'page/ip-soc-verification', 3, 'bi bi-check2-square', NULL, '_self', 0, 1, 1, '2026-11-22 11:52:13', '2026-11-27 23:16:11'),
-(31, 0, 28, 'header', 'কালভার্ট ও ড্রেন', '#', NULL, NULL, NULL, '_self', 0, 0, 1, '2026-11-22 15:33:39', '2026-11-27 23:16:33'),
-(32, 0, 28, 'header', 'সংস্কার ও রক্ষণাবেক্ষণ', 'page/embedded-services', 10, 'bi bi-activity', NULL, '_self', 1, 1, 3, '2026-11-22 15:36:32', '2026-11-27 23:17:01'),
+(28, 0, NULL, 'header', 'কাজের ধরন', 'service', NULL, NULL, NULL, '_self', 0, 1, 3, '2026-11-22 10:38:38', '2026-12-01 11:22:43'),
+(30, 0, NULL, 'header', 'প্রজেক্ট', 'projects', NULL, NULL, NULL, '_self', 0, 1, 4, '2026-11-22 11:52:13', '2026-12-01 10:55:46'),
 (33, 1, NULL, 'sidebar', 'Terms & Conditions', 'terms-and-conditions', NULL, NULL, NULL, '_self', 1, 1, 10, '2026-11-23 08:48:24', '2026-11-23 09:16:04'),
 (34, 1, NULL, 'sidebar', 'Login', 'login', NULL, NULL, NULL, '_self', 1, 1, 4, '2026-11-23 08:50:25', '2026-11-23 09:16:08'),
-(35, 0, NULL, 'header', 'প্রজেক্ট', '#', NULL, NULL, NULL, '_self', 0, 1, 4, '2026-11-23 10:22:02', '2026-11-27 15:28:01'),
 (36, 0, 16, 'header', 'আমাদের যাত্রা', 'about#journey', NULL, NULL, NULL, '_self', 0, 1, 2, '2026-11-23 10:35:00', '2026-11-27 23:15:27');
 
 -- --------------------------------------------------------
@@ -682,6 +681,33 @@ INSERT INTO `employee_testimonials` (`id`, `employee_name`, `designation`, `quot
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `equipment`
+--
+
+CREATE TABLE `equipment` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `work_type` varchar(150) DEFAULT NULL,
+  `qty` varchar(30) NOT NULL,
+  `icon` varchar(80) DEFAULT NULL,
+  `sort_order` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `equipment`
+--
+
+INSERT INTO `equipment` (`id`, `name`, `work_type`, `qty`, `icon`, `sort_order`) VALUES
+(1, 'ডাম্প ট্রাক', 'উপকরণ পরিবহন', '৬ টি', 'bi-truck', 1),
+(2, 'রোড রোলার', 'সড়ক কম্প্যাকশন', '৩ টি', 'bi-gear-wide-connected', 2),
+(3, 'পেভার মেশিন', 'পিচঢালাই', '১ টি', 'bi-cone-striped', 3),
+(4, 'এক্সকাভেটর', 'মাটি কাটা ও খনন', '২ টি', 'bi-minecart-loaded', 4),
+(5, 'কংক্রিট মিক্সার', 'আরসিসি ঢালাই', '৫ টি', 'bi-box-seam', 5),
+(6, 'ওয়াটার ট্যাংকার', 'কিউরিং ও ধুলা নিয়ন্ত্রণ', '৩ টি', 'bi-droplet-half', 6);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `faqs`
 --
 
@@ -841,11 +867,10 @@ CREATE TABLE `login_credential` (
 --
 
 INSERT INTO `login_credential` (`id`, `user_type`, `user_id`, `role_id`, `username`, `email`, `phone_no`, `password_hash`, `must_change_password`, `failed_login_count`, `locked_until`, `otp_hash`, `otp_expiry`, `remember_token_hash`, `is_active`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(7, 'staff', 1, 2, 'admin', NULL, NULL, '$2y$12$VJdNm.SwEwi16BKZsNpOUuXvdmNcElcfkbB7qYpuFiJdicjJVpLJa', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-11-30 12:18:07', '::1', '2026-11-18 21:03:25', '2026-11-30 12:18:07', NULL),
-(8, 'staff', 4, 2, 'staff_user', NULL, NULL, '$2y$10$87RhDOarX0Hl3qXhHiDJDOSyuw0IPjLq4y4zgsF4UnpP6e7pZDK2S', 1, 0, NULL, NULL, NULL, NULL, 0, NULL, NULL, '2026-11-20 22:01:57', '2026-11-20 22:03:08', '2026-11-20 22:03:08'),
+(7, 'staff', 1, 2, 'admin', NULL, NULL, '$2y$12$FwyduyO9rnthyX10qoujJO7gARQtBLUUman/U0pczFXxC00mcGt1G', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-12-01 09:57:25', '::1', '2026-11-18 21:03:25', '2026-12-01 09:57:25', NULL),
 (9, 'staff', 5, 2, 'shyam', 'ma@gmail.com', '01829107468', '$2y$12$ri/iGkAuzZ2yAAyhyC8sk.xtPtcaxCzLuMWQsnTwBoKXWRaBIT3xu', 1, 0, NULL, NULL, NULL, NULL, 1, '2026-11-21 00:03:36', '::1', '2026-11-20 22:11:51', '2026-11-21 00:06:29', NULL),
 (12, 'staff', 14, 2, 'ridhima_deopa', NULL, NULL, '$2y$10$stQumOQPNNsyPVFl73e40eSUW7xlAeHU5QFso9Pxp0sn7DR9YpLkO', 1, 0, '2026-11-21 09:41:22', NULL, NULL, NULL, 1, NULL, NULL, '2026-11-20 22:48:25', '2026-11-21 09:26:22', NULL),
-(13, 'staff', 8, 2, 'maddtechbd', NULL, '01819210127', '$2y$12$nocjbMbEPNq9LwgkbCqEguoJLyAQhnar0mAPuDQ3bzfvrzCzgx3.a', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-11-27 22:13:05', '::1', '2026-11-21 00:02:10', '2026-11-27 22:13:05', NULL);
+(13, 'staff', 8, 2, 'maddtechbd', NULL, '01819210127', '$2y$12$BD6EHF06SWPEeyy/YRy5HeufKw8B6O8XptugNpJEse.1rbTzKLJvW', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-12-01 11:51:48', '::1', '2026-11-21 00:02:10', '2026-12-01 11:51:48', NULL);
 
 -- --------------------------------------------------------
 
@@ -1048,6 +1073,70 @@ INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `services`
+--
+
+CREATE TABLE `services` (
+  `id` int(11) NOT NULL,
+  `slug` varchar(50) NOT NULL,
+  `title` varchar(150) NOT NULL,
+  `description` text DEFAULT NULL,
+  `icon` varchar(80) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `project_link` varchar(255) DEFAULT NULL,
+  `bg_soft` tinyint(1) DEFAULT 0,
+  `img_right` tinyint(1) DEFAULT 0,
+  `sort_order` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `services`
+--
+
+INSERT INTO `services` (`id`, `slug`, `title`, `description`, `icon`, `image`, `project_link`, `bg_soft`, `img_right`, `sort_order`) VALUES
+(1, 'road', 'রাস্তা নির্মাণ', 'গ্রামীণ সংযোগ সড়ক থেকে উপজেলা ও জেলা সড়ক পর্যন্ত নকশা অনুযায়ী মজবুত ও টেকসই সড়ক নির্মাণ।', 'bi-signpost-split', 'uploads/work_types/aab6d09ebe93eb2cfc744307f71d6a76.jpg', 'projects.html?f=road', 1, 0, 1),
+(2, 'bridge', 'ব্রিজ ও সেতু নির্মাণ', 'আরসিসি ও পিসি গার্ডার ব্রিজ নির্মাণে প্রকৌশল মান ও নিরাপত্তা নিশ্চিত করে কাজ সম্পন্ন করা হয়।', 'bi-bounding-box-circles', 'uploads/work_types/68508f9e1921c4048577f683ba16579b.jpg', 'projects.html?f=bridge', 0, 1, 2),
+(3, 'culvert', 'কালভার্ট ও ড্রেনেজ', 'পানি নিষ্কাশন ও জলাবদ্ধতা নিরসনে বক্স ও পাইপ কালভার্ট এবং ড্রেনেজ ব্যবস্থা নির্মাণ।', 'bi-water', 'uploads/work_types/f72060a0addd9ff439a9b954b4c4e80a.jpg', 'projects.html?f=other', 1, 0, 3),
+(4, 'repair', 'সংস্কার ও রক্ষণাবেক্ষণ', 'পুরোনো রাস্তা, ব্রিজ ও অবকাঠামোর মেরামত ও নিয়মিত রক্ষণাবেক্ষণ।', 'bi-tools', 'uploads/work_types/61b812191f50a2f35a970ce306a4381b.jpg', 'projects.html?f=other', 0, 1, 4);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `service_items`
+--
+
+CREATE TABLE `service_items` (
+  `id` int(11) NOT NULL,
+  `service_id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `sort_order` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `service_items`
+--
+
+INSERT INTO `service_items` (`id`, `service_id`, `title`, `sort_order`) VALUES
+(17, 1, 'পিচঢালাই (বিটুমিনাস) সড়ক নির্মাণ', 1),
+(18, 1, 'আরসিসি ও এইচবিবি রাস্তা', 2),
+(19, 1, 'সড়ক প্রশস্তকরণ ও পুনর্নির্মাণ', 3),
+(20, 1, 'ফুটপাথ ও সড়ক নিরাপত্তা সামগ্রী স্থাপন', 4),
+(21, 2, 'আরসিসি গার্ডার ব্রিজ', 1),
+(22, 2, 'পিসি গার্ডার সেতু', 2),
+(23, 2, 'পাইল ফাউন্ডেশন ও পিয়ার-অ্যাবাটমেন্ট', 3),
+(24, 2, 'অ্যাপ্রোচ রোড ও প্রটেকশন ওয়ার্ক', 4),
+(25, 3, 'বক্স কালভার্ট ও পাইপ কালভার্ট', 1),
+(26, 3, 'আরসিসি ড্রেন নির্মাণ', 2),
+(27, 3, 'জলাবদ্ধতা নিরসন প্রকল্প', 3),
+(28, 3, 'বাঁধ ও স্লোপ প্রটেকশন', 4),
+(33, 4, 'সড়ক পুনর্বাসন ও পুনঃপিচঢালাই', 1),
+(34, 4, 'ক্ষতিগ্রস্ত সেতুর মেরামত', 2),
+(35, 4, 'গর্ত ভরাট ও প্যাচওয়ার্ক', 3),
+(36, 4, 'নিয়মিত রক্ষণাবেক্ষণ চুক্তি', 4);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `settings`
 --
 
@@ -1116,17 +1205,33 @@ CREATE TABLE `staff` (
 
 INSERT INTO `staff` (`id`, `full_name`, `designation`, `mobile_number`, `email`, `linkedin_url`, `facebook_url`, `bio`, `avatar_path`, `sort_order`, `is_show`, `created_at`, `updated_at`, `deleted_at`) VALUES
 (1, 'Super Admin', 'super admin', NULL, NULL, NULL, NULL, NULL, NULL, 0, 0, '2026-11-18 21:00:48', '2026-11-23 10:54:09', NULL),
-(4, 'সস', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0, '2026-11-20 22:01:57', '2026-11-20 22:03:08', '2026-11-20 22:03:08'),
 (5, 'PV Shyam Sunder Rao', 'MD and Co-Founder', '01829107468', 'ma@gmail.com', NULL, NULL, 'Leads technology strategy, architecture and engineering excellence.', 'uploads/staff/91660bf40ef99c5d9333248dda3a2f78.png', 1, 1, '2026-11-20 22:11:51', '2026-11-21 09:59:08', NULL),
-(6, 'Vishwanath Ananthakrishnan', 'Executive Vice President and GM', '331313', NULL, NULL, NULL, NULL, NULL, 2, 0, '2026-11-20 22:36:34', '2026-11-20 22:37:07', '2026-11-20 22:37:07'),
-(7, 'Vishwanath Ananthakrishnan', 'Executive Vice President and GM', '01827263633', NULL, NULL, NULL, NULL, 'uploads/staff/46790147f5001a0fd291a3e3b5f40573.png', 2, 0, '2026-11-20 22:36:59', '2026-11-20 22:47:25', '2026-11-20 22:47:25'),
 (8, 'Mayank Varshney', 'Vice President of Engineering', '01819210127', NULL, NULL, NULL, 's', 'uploads/staff/ce872aa0916e9b7719e46aa03bda92a1.png', 5, 1, '2026-11-20 22:44:17', '2026-11-27 22:11:10', NULL),
-(9, 'Mayank Varshney', 'Vice President of Engineering', '0183736363', NULL, NULL, NULL, NULL, 'uploads/staff/ea1d40920aeb717893efaddb326b7d0d.png', 5, 0, '2026-11-20 22:44:34', '2026-11-20 22:48:40', '2026-11-20 22:48:40'),
-(10, 'Mayank Varshney', 'Vice President of Engineering', '0183736363', NULL, NULL, NULL, NULL, 'uploads/staff/239c55f5b3a0600f5ca3e8f6230b0eae.png', 5, 0, '2026-11-20 22:44:43', '2026-11-20 22:47:28', '2026-11-20 22:47:28'),
-(11, 'Mayank Varshney', 'Vice President of Engineering', '0183736363', NULL, NULL, NULL, NULL, 'uploads/staff/6b69f2e0ea5fd501a1167073d852c3a1.png', 5, 0, '2026-11-20 22:44:56', '2026-11-20 22:47:31', '2026-11-20 22:47:31'),
-(12, 'Mayank Varshney', 'Vice President of Engineering', '0183736363', NULL, NULL, NULL, NULL, 'uploads/staff/4bc17e183d5753a18a0d1d7f6db5b028.png', 5, 0, '2026-11-20 22:46:36', '2026-11-20 22:47:23', '2026-11-20 22:47:23'),
-(13, 'Mayank Varshney', 'Vice President of Engineering', '0183736363', NULL, NULL, NULL, NULL, 'uploads/staff/ba0105a2ad2c61e7bb83ab7cbcff3be0.png', 5, 0, '2026-11-20 22:47:00', '2026-11-20 22:47:19', '2026-11-20 22:47:19'),
 (14, 'Ridhima Deopa', 'Head - Talent Acquisition at Mirafra', '017655555', NULL, NULL, NULL, NULL, 'uploads/staff/98ab5b37ea3a1ea23670a322a704297e.png', 6, 1, '2026-11-20 22:48:25', '2026-11-20 22:48:25', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `work_steps`
+--
+
+CREATE TABLE `work_steps` (
+  `id` int(11) NOT NULL,
+  `step_no` varchar(10) NOT NULL,
+  `title` varchar(150) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sort_order` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `work_steps`
+--
+
+INSERT INTO `work_steps` (`id`, `step_no`, `title`, `description`, `sort_order`) VALUES
+(1, '১', 'পরিকল্পনা ও জরিপ', 'নকশা, পরিমাণ ও সাইট জরিপ করে বাস্তবসম্মত পরিকল্পনা।', 1),
+(2, '২', 'সাইট প্রস্তুতি', 'জনবল, যন্ত্রপাতি ও উপকরণ সময়মতো মজুদ ও মোতায়েন।', 2),
+(3, '৩', 'নির্মাণ ও মান নিয়ন্ত্রণ', 'প্রকৌশলীর তত্ত্বাবধানে প্রতিটি ধাপে পরীক্ষা ও যাচাই।', 3),
+(4, '৪', 'হস্তান্তর ও দায়বদ্ধতা', 'সময়মতো হস্তান্তর এবং পরবর্তী রক্ষণাবেক্ষণের দায়িত্ব।', 4);
 
 --
 -- Indexes for dumped tables
@@ -1256,6 +1361,12 @@ ALTER TABLE `employee_testimonials`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `equipment`
+--
+ALTER TABLE `equipment`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `faqs`
 --
 ALTER TABLE `faqs`
@@ -1362,6 +1473,20 @@ ALTER TABLE `role_permissions`
   ADD KEY `idx_rp_permission` (`permission_id`);
 
 --
+-- Indexes for table `services`
+--
+ALTER TABLE `services`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `slug` (`slug`);
+
+--
+-- Indexes for table `service_items`
+--
+ALTER TABLE `service_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `service_id` (`service_id`);
+
+--
 -- Indexes for table `settings`
 --
 ALTER TABLE `settings`
@@ -1374,6 +1499,12 @@ ALTER TABLE `staff`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `work_steps`
+--
+ALTER TABLE `work_steps`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -1381,7 +1512,7 @@ ALTER TABLE `staff`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=114;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=117;
 
 --
 -- AUTO_INCREMENT for table `cms_about`
@@ -1486,6 +1617,12 @@ ALTER TABLE `employee_testimonials`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT for table `equipment`
+--
+ALTER TABLE `equipment`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
 -- AUTO_INCREMENT for table `faqs`
 --
 ALTER TABLE `faqs`
@@ -1564,6 +1701,18 @@ ALTER TABLE `roles`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
+-- AUTO_INCREMENT for table `services`
+--
+ALTER TABLE `services`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `service_items`
+--
+ALTER TABLE `service_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+
+--
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
@@ -1574,6 +1723,12 @@ ALTER TABLE `settings`
 --
 ALTER TABLE `staff`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `work_steps`
+--
+ALTER TABLE `work_steps`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
@@ -1642,6 +1797,12 @@ ALTER TABLE `password_resets`
 ALTER TABLE `role_permissions`
   ADD CONSTRAINT `fk_rp_permission` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_rp_role` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `service_items`
+--
+ALTER TABLE `service_items`
+  ADD CONSTRAINT `service_items_ibfk_1` FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

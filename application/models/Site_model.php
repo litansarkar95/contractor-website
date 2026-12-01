@@ -98,7 +98,6 @@ public function get_related_projects($category_id, $exclude_id, $limit = 3)
 public function get_journey_items()
 {
     return $this->db
-        ->where('count_to >=', 1900)
         ->order_by('sort_order', 'ASC')
         ->order_by('count_to', 'ASC')
         ->get('cms_about_stats')
